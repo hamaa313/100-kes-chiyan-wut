@@ -30,20 +30,20 @@ function startJudge(){host=true;room="LOCAL";peer=null;conn=null;me=null;players
 function showJoin(){$("joinBox").classList.remove("hidden")}
 function hideJoin(){$("joinBox").classList.add("hidden")}
 function send(type,data={}){if(host){if(peer)Object.values(peer.connections||{}).flat().forEach(c=>{if(c.open)c.send({type,data})})}else if(conn&&conn.open)conn.send({type,data})}
-function createRoom(){
- if(typeof Peer==="undefined"){$("connectionStatus").textContent="پەیوەندی ئۆنلاین بارنەبوو؛ دەتوانیت بە شێوەی ناوخۆیی وەک دادوەر یاری بکەیت.";return}
+async function ensurePeer(){if(typeof Peer!=="undefined")return true;if(!navigator.onLine)return false;return new Promise(resolve=>{const script=document.createElement("script");script.src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";let settled=false;const done=v=>{if(!settled){settled=true;resolve(v)}};script.onload=()=>done(typeof Peer!=="undefined");script.onerror=()=>done(false);document.head.appendChild(script);setTimeout(()=>done(typeof Peer!=="undefined"),10000)})}
+async function createRoom(){
+ if(!(await ensurePeer())){$("connectionStatus").textContent="ئینتەرنێت یان خزمەتگوزاری ئۆنلاین بەردەست نییە؛ لە ماڵەوە دوگمەی دادوەر هەڵبژێرە بۆ یاری بێ ئینتەرنێت.";return}
  stopClock();host=true;me=null;room=Math.random().toString(36).slice(2,8).toUpperCase();players=[{id:"host",name:"دادوەر",team:-1,host:true}];
- try{peer=new Peer("ckw-"+room);$("connectionStatus").textContent="پەیوەندی دەکرێت..."}
- catch(e){$("connectionStatus").textContent="ژووری ئۆنلاین دروست نەبوو؛ یاری ناوخۆیی بەردەستە.";return}
+ try{peer=new Peer("ckw-"+room);$("connectionStatus").textContent="پەیوەندی دەکرێت..."}catch(e){$("connectionStatus").textContent="ژووری ئۆنلاین دروست نەبوو؛ یاری ناوخۆیی بەردەستە.";return}
  const timeout=setTimeout(()=>{if(peer&&!peer.open)$("connectionStatus").textContent="پەیوەندی درێژ بووە؛ دووبارە هەوڵ بدە یان یاری ناوخۆیی هەڵبژێرە."},12000);
  peer.on("open",()=>{clearTimeout(timeout);$("codeDisplay").textContent=room;$("connectionStatus").textContent="ژوور ئامادەیە. کۆدەکە بنێرە بۆ هاوڕێکانت.";renderPlayers();show("lobby")});
  peer.on("connection",c=>{c.on("data",m=>onHostMessage(c,m))});
- peer.on("error",e=>{$("connectionStatus").textContent="پەیوەندی ئۆنلاین سەرکەوتوو نەبوو ("+(e.type||"error")+"). یاری ناوخۆیی هەمیشە بەردەستە.";});
+ peer.on("error",e=>{$("connectionStatus").textContent="پەیوەندی ئۆنلاین سەرکەوتوو نەبوو ("+(e.type||"error")+"). یاری ناوخۆیی هەمیشە بەردەستە."});
 }
-function joinRoom(){
+async function joinRoom(){
  const code=$("joinCode").value.trim().toUpperCase(),name=$("playerName").value.trim()||"یاریکەر";
  if(code.length!==6){$("joinMsg").textContent="کۆدی ٦ پیت/ژمارە بنووسە.";return}
- if(!(await ensurePeer())){$("joinMsg").textContent="پەیوەندی ئۆنلاین بارنەبوو. پێویستە ئینتەرنێت هەبێت.";return}
+ if(!(await ensurePeer())){$("joinMsg").textContent="ئینتەرنێت بۆ چوونە ژوورەوە پێویستە. یاری ناوخۆیی بەردەستە.";return}
  host=false;room=code;me={name};$("joinMsg").textContent="پەیوەندی دەکرێت...";
  try{peer=new Peer()}catch(e){$("joinMsg").textContent="نەتوانرا پەیوەندی دەستپێبکرێت.";return}
  const timeout=setTimeout(()=>{if(!conn||!conn.open)$("joinMsg").textContent="پەیوەندی وەڵامی نەدایەوە. کۆدەکە بپشکنە و دڵنیابە دادوەر ژوورەکەی کراوەیە."},12000);
