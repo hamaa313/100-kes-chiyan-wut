@@ -97,6 +97,7 @@ function nextRound(first=false){
 function phaseText(){return ({faceoff:"فەیس ئۆف: تیمەکان بیزەر بگرن.",faceoffAnswer:"دادوەر: وەڵامی یاریکەری بیزەربگر تۆمار بکە.",faceoffRetry:"تیمی بەرامبەر هەوڵی دووەم دەدات؛ وەڵامەکە تۆمار بکە.",decision:"دادوەر: بڕیار بدە یاری بکەن یان پاس بدەن.",playing:"تیمی دیاریکراو وەڵام بدات.",steal:"دەرفەتی دزی بۆ تیمی بەرامبەر.",done:"خول تەواو بوو؛ پرسیاری داهاتوو هەڵبژێرە."})[game.phase]||""}
 function phaseButtons(){
  if(game.phase==="faceoff")return '<button onclick="hostBuzz(0)">بیزەری تیمی یەکەم</button><button onclick="hostBuzz(1)">بیزەری تیمی دووەم</button>';
+ if(game.phase==="faceoffAnswer"||game.phase==="faceoffRetry")return '<button class="good" onclick="faceoffAttempt()">تۆمارکردنی وەڵامی فەیس ئۆف</button>';
  if(game.phase==="decision")return '<button onclick="decision(\'play\')">یاری دەکەین</button><button class="secondary" onclick="decision(\'pass\')">پاس دەدەین</button>';
  if(game.phase==="playing")return '<button class="danger" onclick="strike()">هەڵە (Strike)</button><button class="good" onclick="awardBank()">خاڵەکان بدە</button><button class="secondary" onclick="endTurn()">کۆتایی هێنان</button>';
  if(game.phase==="steal")return '<button class="good" onclick="awardBank()">دزی سەرکەوتوو - خاڵ بدە</button><button class="danger" onclick="strike()">دزی هەڵە - خاڵ لەدەستچوو</button>';
