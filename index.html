@@ -138,12 +138,12 @@ function nextRound(first=false){
  stopClock();if(!game)return;game.activeIndex=[Math.floor(Math.random()*game.teamPlayers[0].length),Math.floor(Math.random()*game.teamPlayers[1].length)];game.faceoffUsed=[false,false];game.faceoffStarted=false;game.faceoffSubmittedId=null;game.pendingAnswerId=null;game.aiCandidate=-1;game.aiHint="پرسیاری نوێ ئامادەیە؛ تیمەکان ئامادە بن.";
  if(!first){if(game.round+1>=game.pool.length){finish();return}game.round++}
  game.bank=0;game.strikes=0;game.revealed=[];game.buzz=null;game.buzzName="";game.buzzTeam=null;game.phase="faceoff";game.turn=(game.startTeam+game.round)%2;game.multiplier=game.mode==="double"?2:game.round>=game.pool.length-2?3:game.round>=game.pool.length-4?2:1;
- $("winner").textContent="";clockLeft=game.mode==="fast"?10:(+$("answerTime").value||20);updateClock();renderGame();broadcastState();
+ $("winner").textContent="";clockLeft=game.answerTime||15;clockKind="answer";updateClock();renderGame();broadcastState();startFaceoff();
 }
 function phaseText(){return ({faceoff:"فەیس ئۆف: تیمەکان بیزەر بگرن.",faceoffAnswer:"دادوەر: وەڵامی یاریکەری بیزەربگر تۆمار بکە.",faceoffRetry:"تیمی بەرامبەر هەوڵی دووەم دەدات؛ وەڵامەکە تۆمار بکە.",decision:"دادوەر: بڕیار بدە یاری بکەن یان پاس بدەن.",playing:"تیمی دیاریکراو وەڵام بدات.",steal:"دەرفەتی دزی بۆ تیمی بەرامبەر.",done:"خول تەواو بوو؛ پرسیاری داهاتوو هەڵبژێرە."})[game.phase]||""}
 
 function phaseButtons(){
- if(game.phase==="faceoff")return room==="LOCAL"?'<button onclick="startFaceoff()">دەستپێکردنی فەیس ئۆف</button><button class="secondary" onclick="hostBuzz(0)">بیزەری تیمی یەکەم</button><button class="secondary" onclick="hostBuzz(1)">بیزەری تیمی دووەم</button>':'<button onclick="startFaceoff()">دەستپێکردنی فەیس ئۆف</button>';
+ if(game.phase==="faceoff")return room==="LOCAL"?'<span class="small">فەیس ئۆف: یاریکەرانی هەڵبژێردراو ئامادەن.</span><button class="secondary" onclick="hostBuzz(0)">بیزەری یاریکەری تیمی یەکەم</button><button class="secondary" onclick="hostBuzz(1)">بیزەری یاریکەری تیمی دووەم</button>':'<span class="small">دوو یاریکەر ئامادەن؛ چاوەڕێی بیزەر بن.</span>';
  if(game.phase==="faceoffAnswer"||game.phase==="faceoffRetry")return '<input id="faceoffInput" placeholder="وەڵامی یاریکەر" style="flex:1;min-width:140px"><button class="good" onclick="faceoffAttempt()">پشکنین / ڕاست</button><button class="danger" onclick="faceoffWrong()">هەڵە</button>';
  if(game.phase==="decision")return '<button onclick="decision(\'play\')">یاری بکەن</button><button class="secondary" onclick="decision(\'pass\')">پاس بدەن</button>';
  if(game.phase==="playing")return '<button class="danger" onclick="strike()">وەڵامی هەڵە / Strike</button>';
@@ -198,9 +198,9 @@ function faceoffAttempt(){
   }
  }
  if(game.phase==="decision"){const chooser=currentPlayer(game.turn);game.buzz=chooser?.id||("host"+game.turn);game.buzzName=chooser?.name||game.teamNames[game.turn];game.buzzTeam=game.turn}
- game.aiCandidate=-1;renderGame();broadcastState();
+ game.aiCandidate=-1;renderGame();broadcastState();if(game.phase==="faceoff")startFaceoff();
 }
-function faceoffWrong(){if(!host||!game||!["faceoffAnswer","faceoffRetry"].includes(game.phase))return;stopClock();checkpoint();if(game.phase==="faceoffAnswer"){game.faceoffFirstTeam=game.turn;game.faceoffFirstRank=999;game.turn=1-game.turn;game.buzz=null;game.buzzName="";game.buzzTeam=null;game.phase="faceoffRetry";game.aiHint="وەڵامی یەکەم هەڵە بوو؛ ئێستا یاریکەری تیمی بەرامبەر هەوڵ دەدات."}else if(game.faceoffFirstRank===999){advancePlayer(0);advancePlayer(1);game.phase="faceoff";game.faceoffStarted=false;game.buzz=null;game.buzzName="";game.buzzTeam=null;game.faceoffUsed=[false,false];game.turn=game.startTeam;game.aiHint="هەردوو یاریکەر وەڵامی هەڵەیان دا؛ فەیس ئۆف دووبارە دەست پێدەکات."}else{game.turn=game.faceoffFirstTeam;game.buzzTeam=game.turn;game.phase="decision";game.aiHint="وەڵامی یاریکەری دووەم هەڵە بوو؛ تیمی یەکەم کۆنترۆڵی وەرگرت."}renderGame();broadcastState()}
+function faceoffWrong(){if(!host||!game||!["faceoffAnswer","faceoffRetry"].includes(game.phase))return;stopClock();checkpoint();if(game.phase==="faceoffAnswer"){game.faceoffFirstTeam=game.turn;game.faceoffFirstRank=999;game.turn=1-game.turn;game.buzz=null;game.buzzName="";game.buzzTeam=null;game.phase="faceoffRetry";game.aiHint="وەڵامی یەکەم هەڵە بوو؛ ئێستا یاریکەری تیمی بەرامبەر هەوڵ دەدات."}else if(game.faceoffFirstRank===999){advancePlayer(0);advancePlayer(1);game.phase="faceoff";game.faceoffStarted=false;game.buzz=null;game.buzzName="";game.buzzTeam=null;game.faceoffUsed=[false,false];game.turn=game.startTeam;game.aiHint="هەردوو یاریکەر وەڵامی هەڵەیان دا؛ فەیس ئۆف دووبارە دەست پێدەکات."}else{game.turn=game.faceoffFirstTeam;game.buzzTeam=game.turn;game.phase="decision";game.aiHint="وەڵامی یاریکەری دووەم هەڵە بوو؛ تیمی یەکەم کۆنترۆڵی وەرگرت."}renderGame();broadcastState();if(game.phase==="faceoff")startFaceoff()}
 function submitFaceoffAnswer(){const el=$("faceoffPlayerAnswer"),v=el&&el.value.trim();if(v){send("faceoffAnswer",{text:v,id:me.id});el.value="";$("playerTurnStatus").textContent="وەڵامەکەت نێردرا؛ چاوەڕێی دادوەر بە."}}
 function playerDecision(v){send("decision",{value:v})}
 function submitAnswer(){const el=$("answerInput"),v=el&&el.value.trim();if(v){send("answer",{text:v,id:me.id});el.value=""}}
