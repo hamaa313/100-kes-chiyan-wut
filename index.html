@@ -80,7 +80,7 @@ function beginGame(){
  if(!selected.size){alert("لانیکەم یەک بەش هەڵبژێرە.");return}
  const pool=[];selected.forEach(i=>BANK[i][1].forEach(q=>pool.push({cat:CATS[i],q:q[0],a:q[1].map((t,n)=>({text:t,points:q[2][n]}))})));
  shuffle(pool);const rounds=Math.min(+$("roundCount").value||8,pool.length),mode=$("gameMode").value;
- game={pool:pool.slice(0,rounds),round:0,scores:[0,0],bank:0,strikes:0,strikeLimit:mode==="sudden"?1:3,turn:+$("startTeam").value||0,phase:"faceoff",revealed:[],buzz:null,buzzName:"",buzzTeam:null,multiplier:1,mode,rounds};
+ game={pool:pool.slice(0,rounds),round:0,scores:[0,0],bank:0,strikes:0,strikeLimit:mode==="sudden"?1:3,startTeam:+$("startTeam").value||0,turn:+$("startTeam").value||0,phase:"faceoff",revealed:[],buzz:null,buzzName:"",buzzTeam:null,multiplier:1,mode,rounds};
  undoStack=[];$("roundMax").textContent=rounds;$("winner").textContent="";$("teamName0").value="تیمی یەکەم";$("teamName1").value="تیمی دووەم";
  show("game");$("hostPanel").classList.toggle("hidden",!host);$("playerPanel").classList.toggle("hidden",host);$("hostControls").classList.toggle("hidden",!host);nextRound(true);
 }
@@ -90,7 +90,7 @@ function undo(){if(!host||!undoStack.length)return;game=JSON.parse(undoStack.pop
 function nextRound(first=false){
  stopClock();if(!game)return;
  if(!first){if(game.round+1>=game.pool.length){finish();return}game.round++}
- game.bank=0;game.strikes=0;game.revealed=[];game.buzz=null;game.buzzName="";game.buzzTeam=null;game.phase="faceoff";game.turn=game.round%2;game.multiplier=game.mode==="double"?2:game.round>=game.pool.length-2?3:game.round>=game.pool.length-4?2:1;
+ game.bank=0;game.strikes=0;game.revealed=[];game.buzz=null;game.buzzName="";game.buzzTeam=null;game.phase="faceoff";game.turn=(game.startTeam+game.round)%2;game.multiplier=game.mode==="double"?2:game.round>=game.pool.length-2?3:game.round>=game.pool.length-4?2:1;
  $("winner").textContent="";clockLeft=game.mode==="fast"?10:(+$("answerTime").value||20);updateClock();renderGame();broadcastState();
 }
 function phaseText(){return ({faceoff:"فەیس ئۆف: تیمەکان بیزەر بگرن.",decision:"دادوەر: بڕیار بدە یاری بکەن یان پاس بدەن.",playing:"تیمی دیاریکراو وەڵام بدات.",steal:"دەرفەتی دزی بۆ تیمی بەرامبەر.",done:"خول تەواو بوو؛ پرسیاری داهاتوو هەڵبژێرە."})[game.phase]||""}
@@ -140,7 +140,7 @@ function awardTo(team){if(!host||!game||game.phase==="done")return;checkpoint();
 function endTurn(){if(!host||!game)return;checkpoint();game.phase="done";renderGame();broadcastState()}
 function changeTurn(){if(!host||!game)return;checkpoint();game.turn=1-game.turn;renderGame();broadcastState()}
 function adjustScore(team){if(!host||!game)return;const raw=prompt("چەند خاڵ زیاد یان کەم بکرێت؟ (ژمارەی نەرێنی بۆ کەمکردنەوە)","10");if(raw===null)return;const n=Number(raw);if(!Number.isFinite(n)||n===0){alert("ژمارەیەکی دروست بنووسە.");return}checkpoint();game.scores[team]=Math.max(0,game.scores[team]+n);renderGame();broadcastState()}
-function resetRound(){if(!host||!game||!confirm("ئەم خولە لە سەرەتاوە دەستپێبکەیت؟"))return;checkpoint();game.bank=0;game.strikes=0;game.revealed=[];game.buzz=null;game.buzzTeam=null;game.phase="faceoff";game.turn=game.round%2;stopClock();renderGame();broadcastState()}
+function resetRound(){if(!host||!game||!confirm("ئەم خولە لە سەرەتاوە دەستپێبکەیت؟"))return;checkpoint();game.bank=0;game.strikes=0;game.revealed=[];game.buzz=null;game.buzzTeam=null;game.phase="faceoff";game.turn=(game.startTeam+game.round)%2;stopClock();renderGame();broadcastState()}
 function skipRound(){if(!host||!game)return;if(game.bank&&!confirm("خاڵە کۆکراوەکان بەجێبهێڵرێن و بڕۆین بۆ پرسیاری داهاتوو؟"))return;checkpoint();nextRound()}
 function editQuestion(){if(!host||!game)return;const q=currentQ(),v=prompt("پرسیارەکە دەستکاری بکە:",q.q);if(v===null||!v.trim())return;checkpoint();q.q=v.trim();renderGame();broadcastState()}
 function restartGame(){if(!host||!confirm("یارییەکە لە سەرەتاوە دەستپێبکەیت؟"))return;stopClock();game=null;undoStack=[];openSetup()}
