@@ -207,6 +207,7 @@ function faceoffAttempt(){
    game.aiHint=opponentWins?"تیمی دووەم وەڵامی پلەی بەرزتری هەبوو؛ ئەوان بڕیار دەدەن.":"تیمی یەکەم کۆنترۆڵی خولەکەی پاراست.";
   }
  }
+ if(game.phase==="decision"){const chooser=currentPlayer(game.turn);game.buzz=chooser?.id||("host"+game.turn);game.buzzName=chooser?.name||game.teamNames[game.turn];game.buzzTeam=game.turn}
  game.aiCandidate=-1;renderGame();broadcastState();
 }
 function playerDecision(v){send("decision",{value:v})}
