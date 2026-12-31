@@ -161,7 +161,7 @@ function phaseButtons(){
  if(game.phase==="decision")return '<button onclick="decision(\'play\')">یاری بکەن</button><button class="secondary" onclick="decision(\'pass\')">پاس بدەن</button>';
  if(game.phase==="playing")return '<button class="danger" onclick="strike()">وەڵامی هەڵە / Strike</button>';
  if(game.phase==="steal")return '<button class="danger" onclick="strike()">وەڵامی دزی هەڵە</button>';
- return '<button onclick="nextRound()">پرسیاری داهاتوو</button>';
+ return "";
 }
 function currentPlayer(team){if(!game?.teamPlayers?.[team]?.length)return null;return game.teamPlayers[team][(game.activeIndex?.[team]||0)%game.teamPlayers[team].length]}
 function advancePlayer(team){if(game?.teamPlayers?.[team]?.length)game.activeIndex[team]=(game.activeIndex[team]+1)%game.teamPlayers[team].length}
