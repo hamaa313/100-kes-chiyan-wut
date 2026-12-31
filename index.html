@@ -55,7 +55,7 @@ function finish(){stopClock();let w=game.scores[0]===game.scores[1]?-1:game.scor
 function broadcastState(){if(!host)return;let safe=JSON.parse(JSON.stringify(game));safe.pool.forEach((q,qi)=>q.a.forEach((a,ai)=>{if(qi!==game.round||!game.revealed.includes(ai)){a.text="";a.points=null}}));let data={game:safe,players:publicPlayers(),names:[$("teamName0").value,$("teamName1").value]};if(peer)Object.values(peer.connections).flat().forEach(c=>{if(c.open)c.send({type:"state",data})})}
 function copyInvite(){let u=location.href.split("?")[0]+"?room="+room;navigator.clipboard?.writeText(u).then(()=>$("connectionStatus").textContent="لینک کۆپی کرا.").catch(()=>{});$("connectionStatus").textContent="کۆدی ژوور: "+room}
 function copyCode(){navigator.clipboard?.writeText(room);$("connectionStatus").textContent="کۆد: "+room}
-function startClock(){stopClock();clockLeft=+$("answerTime").value||20;updateClock();clockId=setInterval(()=>{clockLeft--;updateClock();if(clockLeft<=0){stopClock();if(host)strike()}},1000)}
+function startClock(){stopClock();clockLeft=game&&game.mode==="fast"?10:(+$("answerTime").value||20);updateClock();clockId=setInterval(()=>{clockLeft--;updateClock();if(clockLeft<=0){stopClock();if(host)strike()}},1000)}
 function stopClock(){if(clockId){clearInterval(clockId);clockId=null}}
 function updateClock(){$("clock").textContent="00:"+String(Math.max(0,clockLeft)).padStart(2,"0")}
 function solo(){host=true;room="SOLO";players=[{id:"host",name:"میزبان",team:0,host:true}];openSetup()}
