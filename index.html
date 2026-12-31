@@ -99,7 +99,7 @@ function onHostMessage(c,m){
   if(count>=6){c.send({type:"notice",data:"ئەم تیمە پڕە؛ تیمی بەرامبەر هەڵبژێرە."});return}
   const p={id:"p"+Math.random().toString(36).slice(2,9),name:String(m.data.name||"یاریکەر").slice(0,24),team,conn:c};players.push(p);renderPlayers();c.send({type:"hello",data:{id:p.id,players:publicPlayers()}});broadcastState();
  }
- if(m.type==="buzz"&&game&&game.phase==="faceoff"&&!game.buzz){const p=players.find(x=>x.id===m.data.id);if(!p)return;game.buzz=p.id;game.buzzName=p.name;game.buzzTeam=p.team;game.turn=p.team;const idx=game.teamPlayers[p.team].findIndex(x=>x.id===p.id);if(idx>=0)game.activeIndex[p.team]=idx;game.phase="faceoffAnswer";renderGame();broadcastState()}
+ if(m.type==="buzz"&&game&&game.phase==="faceoff"&&!game.buzz){const p=players.find(x=>x.id===m.data.id);if(!p)return;game.faceoffUsed[p.team]=true;game.buzz=p.id;game.buzzName=p.name;game.buzzTeam=p.team;game.turn=p.team;const idx=game.teamPlayers[p.team].findIndex(x=>x.id===p.id);if(idx>=0)game.activeIndex[p.team]=idx;game.phase="faceoffAnswer";renderGame();broadcastState()}
  if(m.type==="decision"&&game&&game.phase==="decision")decision(m.data.value);
  if(m.type==="answer"&&game)judgeAnswer(m.data.text,m.data.id);
 }
@@ -139,7 +139,7 @@ function beginGame(){
  const pool=[];selected.forEach(i=>BANK[i][1].forEach(q=>pool.push({cat:CATS[i],q:q[0],a:q[1].map((t,n)=>({text:t,points:q[2][n]}))})));
  shuffle(pool);const rounds=Math.min(+$("roundCount").value||8,pool.length),mode=$("gameMode").value;
  const teamNames=[$("setupTeamName0").value.trim()||"تیمی یەکەم",$("setupTeamName1").value.trim()||"تیمی دووەم"];
- game={pool:pool.slice(0,rounds),round:0,scores:[0,0],bank:0,strikes:0,strikeLimit:mode==="sudden"?1:3,startTeam:+$("startTeam").value||0,turn:+$("startTeam").value||0,phase:"faceoff",revealed:[],buzz:null,buzzName:"",buzzTeam:null,multiplier:1,mode,rounds,teamNames,teamPlayers,activeIndex:[0,0],aiCandidate:-1,aiHint:"یارمەتیی AI چالاکە؛ وەڵامەکان بە شێوەی ئۆتۆماتیکی بەراورد دەکرێن."};
+ game={pool:pool.slice(0,rounds),round:0,scores:[0,0],bank:0,strikes:0,strikeLimit:mode==="sudden"?1:3,startTeam:+$("startTeam").value||0,turn:+$("startTeam").value||0,phase:"faceoff",revealed:[],buzz:null,buzzName:"",buzzTeam:null,multiplier:1,mode,rounds,teamNames,teamPlayers,activeIndex:[0,0],faceoffUsed:[false,false],aiCandidate:-1,aiHint:"یارمەتیی AI چالاکە؛ وەڵامەکان بە شێوەی ئۆتۆماتیکی بەراورد دەکرێن."};
  undoStack=[];$("roundMax").textContent=rounds;$("winner").textContent="";$("teamName0").value=teamNames[0];$("teamName1").value=teamNames[1];
  show("game");$("hostPanel").classList.toggle("hidden",!host);$("playerPanel").classList.toggle("hidden",host);$("hostControls").classList.toggle("hidden",!host);nextRound(true);
 }
@@ -148,7 +148,7 @@ function currentQ(){return game&&game.pool[game.round]}
 function checkpoint(){if(!game)return;undoStack.push(JSON.stringify(game));if(undoStack.length>30)undoStack.shift()}
 function undo(){if(!host||!undoStack.length)return;game=JSON.parse(undoStack.pop());renderGame();broadcastState();$("gameMessage").textContent="دوایین کردار گەڕێندرایەوە."}
 function nextRound(first=false){
- stopClock();if(!game)return;game.activeIndex=[0,0];game.aiCandidate=-1;game.aiHint="پرسیاری نوێ ئامادەیە؛ تیمەکان ئامادە بن.";
+ stopClock();if(!game)return;game.activeIndex=[0,0];game.faceoffUsed=[false,false];game.aiCandidate=-1;game.aiHint="پرسیاری نوێ ئامادەیە؛ تیمەکان ئامادە بن.";
  if(!first){if(game.round+1>=game.pool.length){finish();return}game.round++}
  game.bank=0;game.strikes=0;game.revealed=[];game.buzz=null;game.buzzName="";game.buzzTeam=null;game.phase="faceoff";game.turn=(game.startTeam+game.round)%2;game.multiplier=game.mode==="double"?2:game.round>=game.pool.length-2?3:game.round>=game.pool.length-4?2:1;
  $("winner").textContent="";clockLeft=game.mode==="fast"?10:(+$("answerTime").value||20);updateClock();renderGame();broadcastState();
@@ -181,9 +181,9 @@ function renderGame(){
  $("hostControls").classList.toggle("hidden",!host);$("hostPanel").classList.toggle("hidden",!host);$("playerPanel").classList.toggle("hidden",host);renderPlayers();renderAIJudge();
 }
 
-function hostBuzz(team){if(!host||!game||game.buzz!==null||game.phase!=="faceoff")return;checkpoint();game.buzz="host"+team;game.buzzTeam=team;game.buzzName="تیمی "+(team+1);game.turn=team;game.phase="faceoffAnswer";renderGame();broadcastState()}
+function hostBuzz(team){if(!host||!game||game.buzz!==null||game.phase!=="faceoff")return;checkpoint();game.faceoffUsed[team]=true;game.buzz="host"+team;game.buzzTeam=team;game.buzzName="تیمی "+(team+1);game.turn=team;game.phase="faceoffAnswer";renderGame();broadcastState()}
 function buzz(){if(!game||game.buzz!==null||!me||game.phase!=="faceoff")return;const p=players.find(x=>x.id===me.id);if(p)send("buzz",{id:me.id,name:me.name,team:p.team})}
-function decision(v){if(!host||!game||game.phase!=="decision")return;checkpoint();game.turn=v==="pass"?1-game.buzzTeam:game.buzzTeam;game.controlTeam=game.turn;game.activeIndex[game.turn]=0;game.phase="playing";game.aiHint="یاری دەستی پێکرد؛ وەڵامەکان بە نۆرەی یاریکەران وەربگرە.";renderGame();broadcastState()}
+function decision(v){if(!host||!game||game.phase!=="decision")return;checkpoint();game.turn=v==="pass"?1-game.buzzTeam:game.buzzTeam;game.controlTeam=game.turn;game.faceoffUsed.forEach((used,t)=>{if(used)advancePlayer(t)});game.faceoffUsed=[false,false];game.phase="playing";game.aiHint="یاری دەستی پێکرد؛ وەڵامەکان بە نۆرەی یاریکەران وەربگرە.";renderGame();broadcastState()}
 
 function faceoffAttempt(){
  if(!host||!game||!["faceoffAnswer","faceoffRetry"].includes(game.phase))return;
@@ -191,15 +191,16 @@ function faceoffAttempt(){
  let idx=-1,best=0;currentQ().a.forEach((a,i)=>{if(game.revealed.includes(i))return;const score=answerSimilarity(a.text,raw);if(score>best){best=score;idx=i}});
  if(best<.78)idx=-1;checkpoint();
  if(game.phase==="faceoffAnswer"){
-  game.faceoffFirstTeam=game.turn;game.faceoffFirstRank=idx<0?999:idx;
+  game.faceoffFirstTeam=game.turn;game.faceoffFirstRank=idx<0?999:idx;game.faceoffUsed[game.turn]=true;
   if(idx>=0){game.revealed.push(idx);game.bank+=currentQ().a[idx].points*game.multiplier}
   if(idx===0){game.buzzTeam=game.turn;game.phase="decision";game.aiHint="وەڵامی یەکەم دۆزرایەوە؛ ئەم تیمە بڕیار دەدات یاری بکات یان پاس بدات."}
   else{game.turn=1-game.turn;game.phase="faceoffRetry";game.aiHint=idx>=0?"وەڵامەکە لەسەر تەختە بوو؛ تیمی بەرامبەر هەلی وەڵامی بەرزتر دەبێت.":"AI وەڵامی هاوتای نەدۆزییەوە؛ تیمی بەرامبەر هەوڵ بدات."}
  }else{
+  game.faceoffUsed[game.turn]=true;
   if(idx>=0){game.revealed.push(idx);game.bank+=currentQ().a[idx].points*game.multiplier}
   if(idx<0&&game.faceoffFirstRank===999){
    advancePlayer(game.faceoffFirstTeam);advancePlayer(1-game.faceoffFirstTeam);
-   game.phase="faceoff";game.buzz=null;game.buzzName="";game.buzzTeam=null;game.turn=game.startTeam;
+   game.phase="faceoff";game.buzz=null;game.buzzName="";game.buzzTeam=null;game.faceoffUsed=[false,false];game.turn=game.startTeam;
    game.aiHint="هەردوو تیم وەڵامی لەسەر تەختە نەدۆزییەوە؛ یاریکەرانی داهاتوو هەوڵ بدەن.";
   }else{
    const opponent=1-game.faceoffFirstTeam,opponentWins=idx>=0&&idx<game.faceoffFirstRank;
