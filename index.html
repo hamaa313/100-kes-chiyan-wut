@@ -183,7 +183,7 @@ function renderGame(){
 
 function hostBuzz(team){if(!host||!game||game.buzz!==null||game.phase!=="faceoff")return;checkpoint();game.buzz="host"+team;game.buzzTeam=team;game.buzzName="تیمی "+(team+1);game.turn=team;game.phase="faceoffAnswer";renderGame();broadcastState()}
 function buzz(){if(!game||game.buzz!==null||!me||game.phase!=="faceoff")return;const p=players.find(x=>x.id===me.id);if(p)send("buzz",{id:me.id,name:me.name,team:p.team})}
-function decision(v){if(!host||!game||game.phase!=="decision")return;checkpoint();game.turn=v==="pass"?1-game.buzzTeam:game.buzzTeam;game.activeIndex[game.turn]=0;game.phase="playing";game.aiHint="یاری دەستی پێکرد؛ وەڵامەکان بە نۆرەی یاریکەران وەربگرە.";renderGame();broadcastState()}
+function decision(v){if(!host||!game||game.phase!=="decision")return;checkpoint();game.turn=v==="pass"?1-game.buzzTeam:game.buzzTeam;game.controlTeam=game.turn;game.activeIndex[game.turn]=0;game.phase="playing";game.aiHint="یاری دەستی پێکرد؛ وەڵامەکان بە نۆرەی یاریکەران وەربگرە.";renderGame();broadcastState()}
 
 function faceoffAttempt(){
  if(!host||!game||!["faceoffAnswer","faceoffRetry"].includes(game.phase))return;
@@ -227,7 +227,7 @@ function judgeAnswer(text,id){
 
 function strike(save=true){
  if(!host||!game||!["playing","steal"].includes(game.phase))return;if(save)checkpoint();
- if(game.phase==="steal"){game.phase="done";game.aiHint="دزی هەڵە بوو؛ خاڵەکان بۆ تیمی یارییەکە دەمێننەوە."}
+ if(game.phase==="steal"){const winner=Number.isInteger(game.controlTeam)?game.controlTeam:1-game.turn;game.scores[winner]+=game.bank;game.bank=0;game.phase="done";game.aiHint="دزی هەڵە بوو؛ خاڵەکان بۆ "+game.teamNames[winner]+" زیاد کران."}
  else if(game.phase==="playing"){game.strikes++;advancePlayer(game.turn);game.aiCandidate=-1;game.aiHint="هەڵە تۆمار کرا؛ نۆرەی یاریکەری دواترە.";if(game.strikes>=game.strikeLimit){game.phase="steal";game.turn=1-game.turn;game.activeIndex[game.turn]=0;game.buzz=null;game.buzzTeam=null;game.aiHint="سێ هەڵە؛ تیمی بەرامبەر یەک دەرفەتی دزی هەیە."}}
  renderGame();broadcastState();
 }
