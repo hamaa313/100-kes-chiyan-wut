@@ -69,8 +69,14 @@ async function createRoom(){
  try{if(peer&&!peer.destroyed)peer.destroy();peer=new Peer("ckw-"+room,PEER_OPTIONS);$("connectionStatus").textContent="پەیوەندی بە خزمەتگوزاری ژوورەکان دەکرێت..."}catch(e){$("connectionStatus").textContent="ژووری ئۆنلاین دروست نەبوو؛ دووبارە هەوڵ بدە.";return}
  const timeout=setTimeout(()=>{if(peer&&!peer.open)$("connectionStatus").textContent="پەیوەندی درێژ بووە؛ دووبارە هەوڵ بدە یان یاری ناوخۆیی هەڵبژێرە."},12000);
  peer.on("open",()=>{clearTimeout(timeout);$("codeDisplay").textContent=room;$("connectionStatus").textContent="ژوور ئامادەیە. کۆدەکە بنێرە بۆ هاوڕێکانت.";renderPlayers();show("lobby")});
- peer.on("connection",c=>{c.on("data",m=>onHostMessage(c,m));c.on("error",()=>{$("connectionStatus").textContent="پەیوەندی یاریکەر کێشەی هەیە؛ داوای پەیوەندییەوە بکە."});c.on("close",()=>{const p=players.find(x=>x.conn===c&&!x.host);if(p){p.connected=false;p.conn=null;renderPlayers();broadcastLobby();$("connectionStatus").textContent="پەیوەندی "+p.name+" پچڕا؛ شوێنەکەی پارێزراوە و دەتوانێت دووبارە بێتەوە."}})});
- peer.on("error",e=>{$("connectionStatus").textContent="هەڵەی ژووری ئۆنلاین: "+(e.type||e.message||"پەیوەندی نەکرا")+". دڵنیابە ئینتەرنێتت هەیە و کۆدەکە دروستە."});
+ peer.on("connection",c=>{
+  c.on("open",()=>{$("connectionStatus").textContent="یاریکەرێک پەیوەست بوو؛ چاوەڕێی ناو و تیمی دەکەین."});
+  c.on("data",m=>{try{onHostMessage(c,m)}catch(e){$("connectionStatus").textContent="هەڵە لە وەرگرتنی زانیاری یاریکەر؛ تکایە دووبارە پەیوەست ببێتەوە."}});
+  c.on("error",e=>{$("connectionStatus").textContent="هەڵەی پەیوەندی یاریکەر: "+(e.type||"network")+". شوێنی یاریکەر پارێزراوە."});
+  c.on("close",()=>{const p=players.find(x=>x.conn===c&&!x.host);if(p){p.connected=false;p.conn=null;renderPlayers();broadcastLobby();$("connectionStatus").textContent="پەیوەندی "+p.name+" پچڕا؛ شوێنەکەی پارێزراوە و دەتوانێت دووبارە بێتەوە."}});
+ });
+ peer.on("disconnected",()=>{if(peer&&!peer.destroyed){$("connectionStatus").textContent="پەیوەندی بە خزمەتگوزاری ژوورەکان پچڕا؛ هەوڵی گەڕانەوە دەدرێت...";try{peer.reconnect()}catch(e){}}});
+ peer.on("error",e=>{$("connectionStatus").textContent="هەڵەی ژووری ئۆنلاین: "+(e.type||e.message||"پەیوەندی نەکرا")+". "+(e.type==="unavailable-id"?"ئەم کۆدە بەکارهاتووە؛ ژوورێکی نوێ دروست بکە.":e.type==="peer-unavailable"?"ژووری دادوەر نەدۆزرایەوە؛ دڵنیابە دادوەر ژوورەکەی کراوەیە و کۆدی نوێیە.":"ئینتەرنێت و کۆدی ژوور بپشکنە.")});
 }
 async function joinRoom(){
  if(joinAttemptActive)return;unlockGameAudio();const code=$("joinCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""),name=$("playerName").value.trim(),emoji=$("playerEmoji").value,team=+$("joinTeam").value;
@@ -82,7 +88,8 @@ async function joinRoom(){
  const fail=(message)=>{$("joinMsg").textContent=message;resetJoinButton();if(conn){try{conn.close()}catch(e){}}};
  joinHandshakeTimer=setTimeout(()=>{if(!me?.id)fail("پەیوەندی تەواو نەبوو؛ دادوەر دەبێت ژوورەکەی کراوە بێت و هەردوو مۆبایلەکە ئینتەرنێتیان هەبێت. دووبارە هەوڵ بدە.")},25000);
  peer.on("open",()=>{try{conn=peer.connect("ckw-"+code,{reliable:true,serialization:"json"});if(!conn){fail("پەیوەندی بە ژوورەکە دروست نەبوو.");return}let sent=false;conn.on("data",onPlayerMessage);conn.on("open",()=>{if(sent)return;sent=true;conn.send({type:"join",data:{name,emoji,team}});$("joinMsg").textContent="پەیوەندی سەرکەوتوو بوو؛ چاوەڕێی وەرگرتنی ڕێگە لە ژووری یاری بە...";clearTimeout(joinHandshakeTimer);joinHandshakeTimer=setTimeout(()=>{if(!me?.id)fail("ژوورەکە داواکارییەکەی وەرنەگرت؛ دادوەر با ژوورەکە کراوە بهێڵێت و دووبارە هەوڵ بدە.")},20000)});conn.on("error",e=>fail("پەیوەندی بە ژوورەکە سەرکەوتوو نەبوو ("+(e.type||"network") +"). کۆدی نوێ لە دادوەر وەربگرە."));conn.on("close",()=>{if(!me?.id){fail("پەیوەندی پێش چوونەژوورەوە پچڕا؛ دووبارە هەوڵ بدە.");return}$("myTurnText").textContent="پەیوەندی پچڕا؛ شوێنت لە تیمەکەدا پارێزراوە. هەمان ناو، ئیمۆجی و تیم هەڵبژێرە و دووبارە پەیوەست ببە.";const mine=players.find(p=>p.id===me.id);$("playerName").value=me.name||"";$("playerEmoji").value=me.emoji||"";if(mine)$("joinTeam").value=String(mine.team);show("home");showJoin();$("joinMsg").textContent="پەیوەندی پچڕا؛ دەتوانیت بە هەمان زانیاری دووبارە بچیتە ژوورەوە."})}catch(e){fail("هەڵە لە پەیوەندی: "+(e.message||"دووبارە هەوڵ بدە"))}});
- peer.on("error",e=>{fail("نەتوانرا ژوورەکە بدۆزرێتەوە ("+(e.type||"network")+"). کۆدی ٦ پیت بپشکنە و دڵنیابە دادوەر ژوورەکەی کراوەیە.")});
+ peer.on("disconnected",()=>{if(peer&&!peer.destroyed){$("joinMsg").textContent="پەیوەندی بە خزمەتگوزاری ژوورەکان پچڕا؛ هەوڵی گەڕانەوە دەدرێت...";try{peer.reconnect()}catch(e){}}});
+ peer.on("error",e=>{const msg=e.type==="peer-unavailable"?"ژووری دادوەر نەدۆزرایەوە؛ کۆدی ژوور بپشکنە و دڵنیابە دادوەر ژوورەکەی کراوەیە.":e.type==="network"?"کێشەی تۆڕ هەیە؛ ئینتەرنێت بپشکنە و دووبارە هەوڵ بدە.":"نەتوانرا ژوورەکە بدۆزرێتەوە ("+(e.type||"network")+"). کۆدی ٦ پیت بپشکنە.";fail(msg)});
 }
 
 function onHostMessage(c,m){
