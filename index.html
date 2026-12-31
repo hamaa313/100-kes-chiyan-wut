@@ -112,10 +112,21 @@ function setPlayerTeam(id,team){
  p.team=team;renderPlayers();broadcastLobby();
 }
 function renderPlayers(){
- const teamHtml=[0,1].map(t=>{const members=players.filter(p=>!p.host&&p.team===t);const slots=Array.from({length:6},(_,i)=>{const p=members[i];return p?'<div class="player-slot joined"><span class="slot-emoji">'+esc(p.emoji||"⭐")+'</span><span class="slot-name">'+esc(p.name)+'</span>'+(host?'<select aria-label="تیمی '+esc(p.name)+'" onchange="setPlayerTeam(\\''+p.id+'\\',+this.value)"><option value="0" '+(p.team===0?"selected":"")+'>١</option><option value="1" '+(p.team===1?"selected":"")+'>٢</option></select>':'')+'</div>':'<div class="player-slot"><span>＋</span><span>شوێنی بەتاڵ</span></div>'}).join("");return '<div class="lobby-team"><h4>'+esc(game?.teamNames?.[t]||($("setupTeamName"+t)?.value)||("تیمی "+(t+1)))+' <span class="pill">'+members.length+'/6</span></h4><div class="player-slots">'+slots+'</div></div>'}).join("");
- if($("players"))$("players").innerHTML='<div class="judge-badge">🎤 دادوەر: '+(host?"تۆ":"دادوەر")+'</div><div class="lobby-teams">'+teamHtml+'</div>';if($("gameLobbyRoster"))$("gameLobbyRoster").innerHTML='<div class="small" style="margin:8px 0">👥 یاریکەرانی ژوور</div><div class="lobby-teams">'+teamHtml+'</div>';
+ const teamHtml=[0,1].map(t=>{
+  const members=players.filter(p=>!p.host&&p.team===t);
+  const slots=Array.from({length:6},(_,i)=>{
+   const p=members[i];
+   if(!p)return '<div class="player-slot"><span>＋</span><span>شوێنی بەتاڵ</span></div>';
+   const move=host?'<select aria-label="تیمی '+esc(p.name)+'" onchange="setPlayerTeam(\''+p.id+'\',Number(this.value))"><option value="0" '+(p.team===0?'selected':'')+'>١</option><option value="1" '+(p.team===1?'selected':'')+'>٢</option></select>':'';
+   return '<div class="player-slot joined"><span class="slot-emoji">'+esc(p.emoji||"⭐")+'</span><span class="slot-name">'+esc(p.name)+'</span>'+move+'</div>';
+  }).join("");
+  const teamName=game?.teamNames?.[t]||$("setupTeamName"+t)?.value||("تیمی "+(t+1));
+  return '<div class="lobby-team"><h4>'+esc(teamName)+' <span class="pill">'+members.length+'/6</span></h4><div class="player-slots">'+slots+'</div></div>';
+ }).join("");
+ if($("players"))$("players").innerHTML='<div class="judge-badge">🎤 دادوەر: '+(host?"تۆ":"دادوەر")+'</div><div class="lobby-teams">'+teamHtml+'</div>';
+ if($("gameLobbyRoster"))$("gameLobbyRoster").innerHTML='<div class="small" style="margin:8px 0">👥 یاریکەرانی ژوور</div><div class="lobby-teams">'+teamHtml+'</div>';
  const counts=[0,1].map(t=>players.filter(p=>!p.host&&p.team===t).length);
- const ready=counts.every(n=>n>0)&&counts.every(n=>n<=6);
+ const ready=counts.every(n=>n>0&&n<=6);
  if($("openSetupButton"))$("openSetupButton").disabled=!host||!ready||!!game;
  if($("gamePlayers"))$("gamePlayers").innerHTML=game?.teamPlayers?game.teamPlayers.map((team,i)=>'<div><b>'+esc(game.teamNames[i])+'</b>: '+team.map(p=>esc(p.emoji||"⭐")+" "+esc(p.name)).join("، ")+'</div>').join(""):"";
 }
