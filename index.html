@@ -69,7 +69,7 @@ async function createRoom(){
  peer.on("error",e=>{$("connectionStatus").textContent="پەیوەندی ئۆنلاین سەرکەوتوو نەبوو ("+(e.type||"error")+"). یاری ناوخۆیی هەمیشە بەردەستە."});
 }
 async function joinRoom(){
- const code=$("joinCode").value.trim().toUpperCase(),name=$("playerName").value.trim(),emoji=$("playerEmoji").value,team=+$("joinTeam").value;if(!name||!emoji){$("joinMsg").textContent="تکایە ناو و ئیمۆجی خۆت هەڵبژێرە.";return}
+ unlockGameAudio();const code=$("joinCode").value.trim().toUpperCase(),name=$("playerName").value.trim(),emoji=$("playerEmoji").value,team=+$("joinTeam").value;if(!name||!emoji){$("joinMsg").textContent="تکایە ناو و ئیمۆجی خۆت هەڵبژێرە.";return}
  if(code.length!==6){$("joinMsg").textContent="کۆدی ٦ پیت/ژمارە بنووسە.";return}
  if(!(await ensurePeer())){$("joinMsg").textContent="ئینتەرنێت بۆ چوونە ژوورەوە پێویستە. یاری ناوخۆیی بەردەستە.";return}
  host=false;room=code;me={name};$("joinMsg").textContent="پەیوەندی دەکرێت...";
