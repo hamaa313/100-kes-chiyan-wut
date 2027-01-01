@@ -451,6 +451,20 @@ body.host-view #game>.board .answer .points{display:inline-block!important;visib
  body.host-view #phaseControlsLegacy{display:none!important}
 }
 
+
+/* Easier online joining and team sync v62 */
+#joinBox input,#joinBox select{width:100%;min-height:52px;font-size:18px;margin:7px 0;padding:12px;border:2px solid #7868b8;border-radius:12px;background:#101632;color:#fff}
+#joinBox label{display:block;text-align:right;font-weight:850;margin-top:10px}
+#joinBox #joinSubmitButton{min-height:56px;font-size:19px;font-weight:950}
+#joinBox #joinMsg{min-height:42px;line-height:1.5}
+#lobby .roomcode{font-size:clamp(34px,10vw,56px);letter-spacing:5px;user-select:all}
+#lobby #connectionStatus{font-size:15px;line-height:1.6;padding:10px;border-radius:12px;background:#101632}
+#lobby #players .lobby-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#lobby #players .lobby-team{min-width:0;padding:12px;border:1px solid #7565b4;border-radius:13px;background:#17183a}
+#lobby #players .player-slot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 4px}
+#lobby #players .slot-name{overflow-wrap:anywhere}
+@media(max-width:520px){#lobby #players .lobby-teams{grid-template-columns:1fr}#lobby .row button{width:100%}}
+
 </style><style>
 /* Judge selects a different round question before the first buzzer; players see only blank slots after buzzing. */
 .judge-question-picker{display:flex;flex-direction:column;gap:7px;margin:0 0 12px;padding:10px;border:1px solid #a18be8;border-radius:13px;background:#1a123b}
@@ -469,7 +483,7 @@ body.host-view #game>.board .answer .points{display:inline-block!important;visib
 <header><h1>100prsyar</h1><p>١٠٠ کەس چییان وت؟ • یارییەکی کۆمەڵایەتی بە زمانی کوردی</p></header>
 <div class="wrap">
 <section id="home" class="screen active"><div class="card center"><h2>بەخێربێیت بۆ یارییەکە!</h2><p class="muted">هەموو بەشەکان خۆڕایین. بۆ یاری لەسەر یەک ئامێر، «دادوەر» هەڵبژێرە. بۆ ئەوەی هەر یاریکەر لە مۆبایلی خۆی بیزەر بگرێت، ژووری ئۆنلاین دروست بکە و لینکی بانگهێشت بنێرە؛ ئەم شێوازە ئینتەرنێت پێویستە.</p><div class="row"><button onclick="createRoom()">🎤 دروستکردنی ژووری یاری و بوون بە دادوەر</button><button class="secondary" onclick="showJoin()">🔗 چوونە ژوورەوە بە کۆدی ژوور</button></div><p id="offlineStatus" class="small">بۆ یاری بێ ئینتەرنێت، ئەم پەڕەیە جارێک بە ئینتەرنێت بکەرەوە.</p></div>
-<div id="joinBox" class="card center hidden"><h3>چوونە ژوورەوە</h3><input id="joinCode" maxlength="6" placeholder="کۆدی ٦ پیت/ژمارە"><input id="playerName" maxlength="24" placeholder="ناوی خۆت بنووسە" required><label>ئیمۆجی تایبەت بە تۆ <select id="playerEmoji" required><option value="" disabled selected>ئیمۆجی هەڵبژێرە</option><option value="🐼">🐼 پاندا</option><option value="🐱">🐱 پشیلە</option><option value="🐰">🐰 کەروێشک</option><option value="🦊">🦊 ڕێوی</option><option value="🐻">🐻 ورچ</option><option value="🐨">🐨 کوالا</option><option value="🐸">🐸 قورباغە</option><option value="🐵">🐵 مەیموون</option><option value="🐯">🐯 پڵنگ</option><option value="🦁">🦁 شێر</option><option value="🐧">🐧 پەنگوین</option><option value="🐥">🐥 جوجکە</option><option value="🦄">🦄 یۆنیکۆرن</option><option value="🐙">🐙 هەشتپێ</option><option value="🐢">🐢 لاکپشت</option><option value="🐝">🐝 زەنبور</option><option value="🦋">🦋 پەپوولە</option><option value="🐬">🐬 دۆلفین</option><option value="🐳">🐳 نەهەنگ</option><option value="🍓">🍓 تووتفرەنگی</option><option value="🍉">🍉 شوتی</option><option value="🌈">🌈 هەورەهەڵات</option><option value="⭐">⭐ ئەستێرە</option><option value="💎">💎 ئەڵماس</option></select></label><label>تیمی تۆ (هەر تیمێک ٥ شوێن) <select id="joinTeam"><option value="0">تیمی یەکەم</option><option value="1">تیمی دووەم</option></select></label><div class="row"><button id="joinSubmitButton" onclick="joinRoom()">چوونە ژوورەوە</button><button class="secondary" onclick="hideJoin()">گەڕانەوە</button></div><p id="joinMsg" class="small"></p></div>
+<div id="joinBox" class="card center hidden"><h3>چوونە ژوورەوە</h3><input id="joinCode" maxlength="6" placeholder="کۆدی ٦ پیت/ژمارە"><input id="playerName" maxlength="24" placeholder="ناوی خۆت بنووسە" required><label>ئیمۆجی تایبەت بە تۆ <select id="playerEmoji" required><option value="" disabled selected>ئیمۆجی هەڵبژێرە</option><option value="🐼">🐼 پاندا</option><option value="🐱">🐱 پشیلە</option><option value="🐰">🐰 کەروێشک</option><option value="🦊">🦊 ڕێوی</option><option value="🐻">🐻 ورچ</option><option value="🐨">🐨 کوالا</option><option value="🐸">🐸 قورباغە</option><option value="🐵">🐵 مەیموون</option><option value="🐯">🐯 پڵنگ</option><option value="🦁">🦁 شێر</option><option value="🐧">🐧 پەنگوین</option><option value="🐥">🐥 جوجکە</option><option value="🦄">🦄 یۆنیکۆرن</option><option value="🐙">🐙 هەشتپێ</option><option value="🐢">🐢 لاکپشت</option><option value="🐝">🐝 زەنبور</option><option value="🦋">🦋 پەپوولە</option><option value="🐬">🐬 دۆلفین</option><option value="🐳">🐳 نەهەنگ</option><option value="🍓">🍓 تووتفرەنگی</option><option value="🍉">🍉 شوتی</option><option value="🌈">🌈 هەورەهەڵات</option><option value="⭐">⭐ ئەستێرە</option><option value="💎">💎 ئەڵماس</option></select></label><label>تیمی تۆ <select id="joinTeam"><option value="auto">هاوسەنگکردنی خۆکار</option><option value="0">تیمی یەکەم</option><option value="1">تیمی دووەم</option></select></label><div class="row"><button id="joinSubmitButton" onclick="joinRoom()">چوونە ژوورەوە</button><button class="secondary" onclick="hideJoin()">گەڕانەوە</button></div><p id="joinMsg" class="small"></p></div>
 <div class="card"><h3>چۆنیەتی یاری</h3><p class="muted">١) یەک کەس ژوور دروست دەکات و دادوەر دەبێت؛ یاریکەران بە کۆد، لینک یان QR لە مۆبایلەکانیانەوە دەچنە ژوورەوە و تیم و ئیمۆجی هەڵدەبژێرن. ٢) لە فەیس ئۆفدا یەک یاریکەر لە هەر تیمێک بیزەر دەگرێت؛ یەکەم کەس وەڵام دەدات. ٣) ئەگەر وەڵامی پلەی یەکەم نەبوو، تیمی بەرامبەر دەرفەتی وەڵامدانەوە دەدات؛ ئەوەی وەڵامی بەرزتری هەبێت کۆنترۆڵ دەگرێت. ٤) یاریکەری براوە لە مۆبایلی خۆی «یاری» یان «پاس» هەڵدەبژێرێت. ٥) یاریکەران بە نۆرە وەڵام دەدەن؛ دادوەر وەڵامی گونجاو لە تەختەکەدا ئاشکرا دەکات یان هەڵە تۆمار دەکات. ٦) سێ هەڵە دەرفەتی دزیی هەموو خاڵەکان دەدات بە تیمی بەرامبەر؛ ئەو تیمە تەنها یەک هەوڵی هەیە. ٧) خولی کۆتایی ×٢ و خولی دوا ×٣ ـە؛ لە کۆتاییدا ئەنجام و ئەستێرەی هەر تیم پیشان دەدرێت.</p></div></section>
 <section id="lobby" class="screen"><div class="card center"><h2>ژووری یاری</h2><div class="roomcode" id="codeDisplay">------</div><p class="small">ئەم کۆدە بنێرە بۆ هاوڕێکانت</p><div class="row"><button class="secondary" onclick="copyInvite()">کۆپی لینکی بانگهێشت</button><button class="secondary" onclick="shareWhatsApp()">بانگهێشت لە WhatsApp</button><button class="secondary" onclick="showInviteQR()">پیشاندانی QR</button><button class="secondary" onclick="copyCode()">کۆپی کۆد</button></div><div id="inviteQR" class="invite-qr hidden"><img id="inviteQRImage" alt="QR code for joining the game"><p class="small">یاریکەران QR سکەن بکەن بۆ چوونە ژوورەوە.</p></div><p id="connectionStatus" class="small">چاوەڕێی یاریکەران...</p></div>
 <div class="card"><h3>یاریکەران</h3><p class="small">ژوورەکە بۆ دوو تیمە؛ هەر تیم دەتوانێت ژمارەیەکی زۆر یاریکەری هەبێت. هەموو یاریکەران بە مۆبایلی خۆیان دەچنە ژوورەوە، ناو و ئیمۆجی هەڵدەبژێرن و دەتوانن پێش دەستپێکردن تیمیان بگۆڕن. بۆ یارییەکی هاوسەنگ، دوگمەی هاوسەنگکردنی تیمەکان بەکاربهێنە.</p><div id="players"></div><div class="row"><button class="secondary" onclick="assignTeams()">هاوسەنگکردنی تیمەکان</button><button id="openSetupButton" onclick="openSetup()" disabled>دەستپێکردنی ڕێکخستن و یاری</button></div></div></section>
@@ -591,7 +605,7 @@ async function createRoom(){
 async function joinRoom(){
  if(joinAttemptActive)return;
  unlockGameAudio();
- const code=$("joinCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""),name=$("playerName").value.trim(),emoji=$("playerEmoji").value,team=+$("joinTeam").value;
+ const code=$("joinCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""),name=$("playerName").value.trim(),emoji=$("playerEmoji").value,team=$("joinTeam").value==="auto"?-1:+$("joinTeam").value;
  if(!name||!emoji){$("joinMsg").textContent="تکایە ناو و ئیمۆجی خۆت هەڵبژێرە.";return}
  if(code.length!==6){$("joinMsg").textContent="کۆدی ٦ پیت/ژمارە بنووسە.";return}
  if(!navigator.onLine){$("joinMsg").textContent="بۆ چوونە ژوورەوە بە کۆد، ئینتەرنێت پێویستە.";return}
@@ -655,7 +669,7 @@ function handlePlayerDisconnect(p){
 function onHostMessage(c,m){
  if(!m||!m.type)return;
  if(m.type==="join"){
-  const name=String(m.data.name||"یاریکەر").trim().slice(0,24),emoji=String(m.data.emoji||"🐼").slice(0,8),team=Number(m.data.team)===1?1:0;
+  const name=String(m.data.name||"یاریکەر").trim().slice(0,24),emoji=String(m.data.emoji||"🐼").slice(0,8),requestedTeam=Number(m.data.team),team=requestedTeam===1?1:requestedTeam===0?0:(players.filter(p=>!p.host&&p.team===0).length<=players.filter(p=>!p.host&&p.team===1).length?0:1);
   const reconnectToken=String(m.data.token||"").slice(0,80);const returning=players.find(x=>!x.host&&!x.connected&&!x.conn&&((reconnectToken&&x.reconnectToken===reconnectToken)||(!reconnectToken&&x.name===name&&x.team===team)));
   if(game&&!returning){c.send({type:"notice",data:"یاری دەستی پێکردووە؛ تەنها یاریکەری پێشتر بوو دەتوانێت دووبارە پەیوەست ببێت."});return}
     if(returning){
@@ -673,7 +687,7 @@ function onHostMessage(c,m){
 function updateMyTeamOptions(){const mine=players.find(p=>p.id===me?.id);if(!mine)return;const label=$("myTeamLabel"),button=$("teamSwitchButton");if(label)label.textContent="تیمی ئێستا: "+(mine.team===1?"تیمی دووەم":"تیمی یەکەم");if(button)button.textContent="⇄ گۆڕین بۆ "+(mine.team===1?"تیمی یەکەم":"تیمی دووەم")}
 function changeMyTeam(){if(!me?.id||!conn?.open||game){$("myTurnText").textContent="گۆڕینی تیم تەنها پێش دەستپێکردنی یارییەکە دەکرێت.";return}const mine=players.find(p=>p.id===me.id);if(!mine)return;const team=mine.team===1?0:1;conn.send({type:"switchTeam",data:{team}});$("myTurnText").textContent="داوای گۆڕینی تیم نێردرا..."}
 function onPlayerMessage(m){
- if(m.type==="lobby"){players=m.data.players||[];renderPlayers();const mine=players.find(p=>p.id===me?.id);if(mine){$("playerIdentity").textContent=(me.emoji||"⭐")+" "+me.name+" • "+(mine.team===0?"تیمی یەکەم":"تیمی دووەم");updateMyTeamOptions()}return}
+ if(m.type==="lobby"){players=m.data.players||[];renderPlayers();const mine=players.find(p=>p.id===me?.id);if(mine){$("playerIdentity").textContent=(me.emoji||"⭐")+" "+me.name+" • "+(mine.team===0?"تیمی یەکەم":"تیمی دووەم");updateMyTeamOptions();if(!game)$("teamChangeBox").classList.remove("hidden")}return}
  if(m.type==="teamChanged"){players=m.data.players||players;const mine=players.find(p=>p.id===me?.id);if(mine)$("playerIdentity").textContent=(me.emoji||"⭐")+" "+me.name+" • "+(mine.team===0?"تیمی یەکەم":"تیمی دووەم");renderPlayers();updateMyTeamOptions();$("myTurnText").textContent="تیمت گۆڕدرا.";return}
  if(m.type==="timer"){clockLeft=Math.max(0,Number(m.data.left)||0);clockKind=m.data.kind||"answer";updateClock()}
  if(m.type==="hello"){clearTimeout(joinHandshakeTimer);resetJoinButton();me.id=m.data.id;players=m.data.players||[];renderPlayers();const mine=players.find(p=>p.id===me.id);$("playerIdentity").textContent=(me.emoji||"⭐")+" "+me.name+" • "+(mine?.team===1?"تیمی دووەم":"تیمی یەکەم");$("teamChangeBox").classList.remove("hidden");updateMyTeamOptions();$("myTurnText").textContent="بەخێربێیت "+(me.name||"")+"! دەتوانیت پێش دەستپێکردن تیمەکەت بگۆڕیت.";show("game");$("hostPanel").classList.add("hidden");$("playerPanel").classList.remove("hidden");$("hostControls").classList.add("hidden")}
@@ -706,7 +720,7 @@ function renderPlayers(){
 }
 
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function assignTeams(){if(!host||game)return;let counts=[0,0];players.filter(p=>!p.host).forEach(p=>{const team=counts[0]<=counts[1]?0:1;p.team=team;counts[team]++});renderPlayers();broadcastLobby()}
+function assignTeams(){if(!host||game)return;let counts=[0,0];players.filter(p=>!p.host).forEach(p=>{const team=counts[0]<=counts[1]?0:1;p.team=team;counts[team]++});renderPlayers();broadcastLobby();$("connectionStatus").textContent="تیمەکان بە شێوەیەکی هاوسەنگ دابەشکران؛ هەر یاریکەر دەتوانێت پێش یاری تیمی خۆی بگۆڕێت."}
 function openSetup(){if(room!=="LOCAL"){const counts=[0,1].map(t=>players.filter(p=>!p.host&&p.team===t).length);if(counts.some(n=>n<1)){alert("پێش ڕێکخستن، لانیکەم یەک یاریکەر لە هەر تیمێک دەبێت بچێتە ژوورەوە.");return}}renderCats();fillEditor();show("setup")}
 function renderCats(){$("categories").innerHTML=CATS.map((c,i)=>'<button class="category '+(selected.has(i)?"selected":"")+'" onclick="toggleCat('+i+')">'+esc(c)+'<br><span class="small">'+BANK[i][1].length+' پرسیار</span></button>').join("")}
 function toggleCat(i){selected.has(i)?selected.delete(i):selected.add(i);renderCats()}
