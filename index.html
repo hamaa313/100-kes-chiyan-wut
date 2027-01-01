@@ -206,6 +206,26 @@ body.host-view .judge-key-answer{min-height:48px;padding:9px 11px;border-radius:
  body.host-view #game>.status{justify-content:space-around}
 }
 
+
+/* Clear stacked winner-above / loser-below celebration */
+.win-celebration-card{width:min(760px,100%);max-height:calc(100dvh - 28px);overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:clamp(8px,1.6vh,16px);padding:clamp(14px,3vh,28px) clamp(14px,4vw,34px)}
+.win-team-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:22px;padding:clamp(10px,2.2vh,20px) 12px;min-height:0}
+.win-team-panel-winner{background:linear-gradient(145deg,#176b4cdd,#123c43ee);border:2px solid #76ffc1;box-shadow:0 0 32px #39e99b55}
+.win-team-panel-loser{background:linear-gradient(145deg,#64223ddd,#30152fee);border:2px solid #ff789b99;box-shadow:0 0 25px #ff557833}
+.win-panel-label{font-size:clamp(15px,3vw,21px);font-weight:1000;color:#ffe58b;margin-bottom:5px}
+.win-team-panel .win-emoji{font-size:clamp(48px,11vh,100px);margin:2px 0;line-height:1.05}
+.win-team-panel .win-team{font-size:clamp(23px,5.5vw,42px);font-weight:1000;margin:4px 0;overflow-wrap:anywhere}
+.win-team-panel .win-title{font-size:clamp(22px,5vw,40px);margin:4px 0;color:#fff0a8}
+.win-middle{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.win-middle .win-points{margin:0;padding:8px 22px;font-size:clamp(20px,4.5vw,34px)}
+.win-divider{font-size:clamp(14px,3vw,22px);font-weight:1000;color:#ffe58b;letter-spacing:4px}
+.win-loser-team{color:#ffc0ce!important}
+.win-team-panel-loser .win-subtitle{margin:2px auto 0;font-size:clamp(13px,2.7vw,18px)}
+.win-celebration.epic .win-team-panel-winner{border-color:#ffe08a;box-shadow:0 0 45px #ffd36a88,0 0 90px #ffbd3b33}
+.win-celebration.epic .win-team-panel-winner .win-emoji{filter:drop-shadow(0 0 22px #ffe08a)}
+.win-celebration.epic .win-team-panel-loser{opacity:.92}
+@media(max-height:650px){.win-celebration-card{gap:6px;padding:10px 14px}.win-team-panel{padding:7px}.win-team-panel .win-emoji{font-size:clamp(42px,8vh,68px)}.win-team-panel .win-team{font-size:clamp(20px,4vw,30px)}.win-close{padding:7px 18px}}
+
 </style></head><body>
 <div id="introSplash" role="dialog" aria-label="100prsyar intro"><div class="intro-inner"><div class="intro-mark">100</div><div class="intro-title">100prsyar</div><div class="intro-sub">یارییەکە دەست پێدەکات...</div><div class="intro-credit">CREATED BY</div><div class="intro-creators" aria-label="Created by Arinia and Hama313"><span>ARINIA</span><b>&amp;</b><span>HAMA313</span></div><div id="introProgress"></div><button class="intro-skip" onclick="skipIntro()">بازدان</button></div></div>
 
@@ -478,7 +498,7 @@ function renderGame(){
  if($("playerIdentity"))$("playerIdentity").textContent=mine?(mine.emoji||"⭐")+" "+mine.name:"";
  $("playerTurnStatus").textContent=mine?(canBuzz?"ئامادەبە؛ کاتێک وەڵامت ئامادەیە بیزەر بگرە و بە دەنگ بیڵێ.":game.buzz===mine.id?"بیزەرت گرت؛ ئێستا بە دەنگ وەڵام بدە.":canChoose?"تیمت بڕیاری یاری یان پاس دەدات.":"چاوەڕێی نۆرەی خۆت بە."):"";
  $("hostControls").classList.toggle("hidden",!host);$("hostPanel").classList.toggle("hidden",!host);$("playerPanel").classList.toggle("hidden",host);if(game.finished)renderFinalResult();if(game.phase==="steal"&&game.stealIntroAt&&game.stealIntroAt!==lastStealIntroAt){lastStealIntroAt=game.stealIntroAt;showStealIntro()}if(game.scorePulse?.at&&game.scorePulse.at!==lastScorePulseAt){lastScorePulseAt=game.scorePulse.at;const scoreEl=$("score"+game.scorePulse.team);if(scoreEl){scoreEl.classList.remove("score-win");void scoreEl.offsetWidth;scoreEl.classList.add("score-win")}}
- const celebration=game.celebration;if(celebration?.at&&celebration.at!==lastCelebrationAt){lastCelebrationAt=celebration.at;const overlay=$("winCelebration"),winner=celebration.team,loser=1-winner,final=!!celebration.final;overlay.classList.toggle("epic",final);$("winKicker").textContent=final?"🏆 کۆتایی پاڵەوانێتی 🏆":"🎉 ئەنجامی ئەم خولە 🎉";$("winWinnerEmoji").textContent=final?"👑😎🏆":"😎🥳";$("winLoserEmoji").textContent="😭💔";$("winTitle").textContent=final?"پاڵەوانی یارییەکە!":"ئەم خولەیان بردەوە!";$("winTeam").textContent=celebration.names?.[winner]||game.teamNames[winner];$("winPoints").textContent="+"+celebration.points+" خاڵ";$("winSubtitle").textContent=final?"دەست خۆش! ئەم تیمە بوو بە پاڵەوانی گشتی. کۆی خاڵەکان: "+(celebration.scores?.[winner]??game.scores[winner]):(celebration.names?.[loser]||game.teamNames[loser])+" ئەمجارە دڵتەنگە؛ هێشتا یارییەکە بەردەوامە!";overlay.classList.remove("show");void overlay.offsetWidth;overlay.classList.add("show");clearTimeout(celebrationHideTimer);celebrationHideTimer=setTimeout(closeWinCelebration,final?10000:7000)}
+ const celebration=game.celebration;if(celebration?.at&&celebration.at!==lastCelebrationAt){lastCelebrationAt=celebration.at;const overlay=$("winCelebration"),winner=celebration.team,loser=1-winner,final=!!celebration.final;overlay.classList.toggle("epic",final);$("winKicker").textContent=final?"🏆 کۆتایی پاڵەوانێتی 🏆":"🎉 ئەنجامی ئەم خولە 🎉";$("winWinnerEmoji").textContent=final?"👑😎🏆":"😎🥳";$("winLoserEmoji").textContent="😭💔";$("winTitle").textContent=final?"پاڵەوانی یارییەکە!":"ئەم خولەیان بردەوە!";$("winTeam").textContent=celebration.names?.[winner]||game.teamNames[winner];$("winLoserTeam").textContent=celebration.names?.[loser]||game.teamNames[loser];$("winPoints").textContent="+"+celebration.points+" خاڵ";$("winSubtitle").textContent=final?"ئەم تیمە لە کۆتاییدا دۆڕا؛ کۆی خاڵەکان: "+(celebration.scores?.[loser]??game.scores[loser]):"هێشتا یارییەکە بەردەوامە؛ هەوڵێکی دیکە بدەن!";overlay.classList.remove("show");void overlay.offsetWidth;overlay.classList.add("show");clearTimeout(celebrationHideTimer);celebrationHideTimer=setTimeout(closeWinCelebration,final?10000:7000)}
  renderPlayers();renderAIJudge();
 }
 
@@ -628,5 +648,5 @@ window.addEventListener("online",updateOfflineStatus);window.addEventListener("o
 const autoRoom=new URLSearchParams(location.search).get("room");if(autoRoom){showJoin();$("joinCode").value=autoRoom.toUpperCase()}
 startIntro();
 
-</script><div id="winCelebration" class="win-celebration" role="dialog" aria-modal="true" aria-live="assertive" aria-label="ئاهەنگی براوە"><div class="win-celebration-card"><div id="winKicker" class="win-kicker">ئاهەنگی خول</div><div class="win-emojis"><div id="winWinnerEmoji" class="win-emoji">😎🏆</div><div class="win-vs">VS</div><div id="winLoserEmoji" class="win-emoji loser">😭</div></div><div id="winTitle" class="win-title">براوە!</div><div id="winTeam" class="win-team"></div><div id="winPoints" class="win-points">+٠ خاڵ</div><div id="winSubtitle" class="win-subtitle"></div><button class="win-close" type="button" onclick="closeWinCelebration()">باشە، بەردەوام بین</button></div></div>
+</script><div id="winCelebration" class="win-celebration" role="dialog" aria-modal="true" aria-live="assertive" aria-label="ئاهەنگی براوە"><div class="win-celebration-card"><div id="winKicker" class="win-kicker">ئاهەنگی خول</div><section class="win-team-panel win-team-panel-winner"><div class="win-panel-label">🏆 تیمی براوە</div><div id="winWinnerEmoji" class="win-emoji">😎🥳🏆</div><div id="winTeam" class="win-team"></div><div id="winTitle" class="win-title">براوە!</div></section><div class="win-middle"><div id="winPoints" class="win-points">+٠ خاڵ</div><div class="win-divider">VS</div></div><section class="win-team-panel win-team-panel-loser"><div class="win-panel-label">تیمی دۆڕاو</div><div id="winLoserEmoji" class="win-emoji loser">😭💔</div><div id="winLoserTeam" class="win-team win-loser-team"></div><div id="winSubtitle" class="win-subtitle"></div></section><button class="win-close" type="button" onclick="closeWinCelebration()">باشە، بەردەوام بین</button></div></div>
 </body></html>
