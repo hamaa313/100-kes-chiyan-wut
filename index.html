@@ -627,6 +627,15 @@ body.host-view #game>#hostPanel #judgeTools button{min-height:54px!important;fon
 .data-integrity-note{margin:0 0 10px;padding:8px 10px;border:1px solid #ffe15b55;border-radius:10px;color:#ffe9a6;background:#ffe15b0d;line-height:1.7}
 @media(max-width:560px){.home-actions{grid-template-columns:1fr;gap:12px}.home-action{min-height:138px}.home-action-sub{max-width:100%}.home-hero{padding:18px 12px}}
 
+
+/* v76: keep judge actions together and make strike feedback unmistakable */
+.host-view #judgeBottomControls{display:flex!important;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:10px;width:100%;margin-top:10px}
+.host-view #judgeBottomControls .judge-wrong-bottom,.host-view #judgeBottomControls .judge-change-question{flex:1 1 0;min-width:0;width:auto;max-width:none;min-height:58px;padding:10px 7px;font-size:clamp(14px,3.5vw,19px);font-weight:950}
+.host-view #judgeBottomControls .judge-change-question{background:linear-gradient(135deg,#fff06a,#ffbd32)!important;color:#241632!important;border:2px solid #fff3a3!important;box-shadow:0 5px 0 #a56a16,0 0 18px #ffe15b44!important}
+.wrong-flash-mark{font-size:clamp(240px,68vw,500px)!important;line-height:.9!important;text-shadow:0 0 28px #ff294e,0 0 90px #ff294e!important}
+.strikes{font-size:clamp(36px,9vw,54px)!important;letter-spacing:14px!important}
+.strikes .on{color:#ff1744!important;-webkit-text-fill-color:#ff1744!important;text-shadow:0 0 12px #ff1744,0 0 28px #ff174488!important}
+@media(max-width:360px){.host-view #judgeBottomControls{gap:6px}.host-view #judgeBottomControls .judge-wrong-bottom,.host-view #judgeBottomControls .judge-change-question{font-size:13px;padding:8px 4px}}
 </style><style>
 /* Judge selects a different round question before the first buzzer; players see only blank slots after buzzing. */
 .judge-question-picker{display:flex;flex-direction:column;gap:7px;margin:0 0 12px;padding:10px;border:1px solid #a18be8;border-radius:13px;background:#1a123b}
