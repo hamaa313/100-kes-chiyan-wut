@@ -1,4 +1,4 @@
-const CACHE="100prsyar-offline-v83";
+const CACHE="100prsyar-offline-v84";
 const BASE=self.registration.scope;
 const INDEX=new URL("./index.html",BASE).href;
 const CORE=[new URL("./",BASE).href,INDEX,new URL("./manifest.webmanifest",BASE).href,new URL("./icon.svg",BASE).href];
