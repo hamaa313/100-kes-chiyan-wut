@@ -186,7 +186,7 @@ function handlePlayerDisconnect(p){
  const connected=roster.some(x=>x.id!==p.id&&players.some(y=>y.id===x.id&&y.connected!==false&&y.conn?.open));
  if(!connected){game.aiHint="یاریکەری نۆرەکە پەیوەندی پچڕاوە؛ چاوەڕێی گەڕانەوەی بکەن.";return}
  for(let step=1;step<=roster.length;step++){const next=(idx+step)%roster.length,entry=roster[next];if(players.some(y=>y.id===entry.id&&y.connected!==false&&y.conn?.open)){game.activeIndex[team]=next;break}}
- if(["faceoff","faceoffRetry"].includes(game.phase)){game.faceoffStarted=false;game.faceoffReady=false;game.faceoffUsed=[false,false];if(game.phase==="faceoff")startFaceoff();else{game.aiHint="یاریکەری داهاتووی تیم ئامادەیە بۆ هەوڵدان.";renderGame();broadcastState()}}
+ if(game.phase==="faceoff"){game.faceoffStarted=false;game.faceoffReady=false;game.faceoffUsed=[false,false];startFaceoff()}else if(game.phase==="faceoffRetry"){game.aiHint="یاریکەری داهاتووی تیم ئامادەیە بۆ هەوڵدان.";renderGame();broadcastState()}
  else{game.aiHint="یاریکەری پەیوەندی پچڕاو نۆرەکەی درا بە یاریکەری داهاتووی تیم.";renderGame()}
 }
 function onHostMessage(c,m){
