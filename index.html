@@ -372,10 +372,20 @@ function judgeAnswer(text,id){
 }
 
 
+function autoStartNextAnswer(){
+ if(!host||!game||game.phase!=="playing")return;
+ const roster=game.teamPlayers?.[game.turn]||[],next=currentPlayer(game.turn);
+ if(!next)return;
+ // Keep the turn on the same player when the team has only one member;
+ // otherwise advancePlayer() has already selected the next teammate.
+ game.buzz=next.id;game.buzzName=next.name;game.buzzTeam=game.turn;game.pendingAnswerId=null;
+ game.aiHint=roster.length>1?"وەڵامی ڕاست بوو؛ یاریکەری داهاتووی هەمان تیم بەبێ بیزەر وەڵام دەدات.":"وەڵامی ڕاست بوو؛ هەمان یاریکەر بەبێ بیزەر وەڵامی داهاتوو دەدات.";
+ renderGame();broadcastState();startClock();
+}
 function strike(save=true){
  if(!host||!game||!["playing","steal"].includes(game.phase)||!game.buzz)return;if(save)checkpoint();stopClock();game.buzz=null;game.buzzName="";game.buzzTeam=null;game.pendingAnswerId=null;game.wrongPulse=Date.now();showWrongFlash();playGameTone("wrong");
  if(game.phase==="steal"){const winner=Number.isInteger(game.controlTeam)?game.controlTeam:1-game.turn;game.scores[winner]+=game.bank;game.bank=0;game.phase="done";game.aiHint="دزی هەڵە بوو؛ خاڵەکان بۆ "+game.teamNames[winner]+" زیاد کران.";renderGame();broadcastState();scheduleAutoNextRound();return}
- else if(game.phase==="playing"){game.strikes++;advancePlayer(game.turn);game.aiCandidate=-1;game.aiHint="هەڵە تۆمار کرا؛ نۆرەی یاریکەری دواترە.";if(game.strikes>=game.strikeLimit){game.phase="steal";game.turn=1-game.turn;game.activeIndex[game.turn]=0;game.buzz=null;game.buzzTeam=null;game.stealIntroAt=Date.now();game.aiHint="سێ هەڵە؛ تیمی بەرامبەر یەک دەرفەتی دزی هەیە."}}
+ else if(game.phase==="playing"){game.strikes++;advancePlayer(game.turn);game.aiCandidate=-1;if(game.strikes>=game.strikeLimit){game.phase="steal";game.turn=1-game.turn;game.activeIndex[game.turn]=0;game.buzz=null;game.buzzTeam=null;game.buzzName="";game.stealIntroAt=Date.now();game.aiHint="سێ هەڵە؛ تیمی بەرامبەر یەک دەرفەتی دزی هەیە."}else{game.aiHint="هەڵە تۆمار کرا؛ یاریکەری داهاتوو بەبێ بیزەر وەڵام دەدات.";autoStartNextAnswer();return}}
  renderGame();broadcastState();
 }
 function reveal(i,save=true){
@@ -387,7 +397,7 @@ function reveal(i,save=true){
 function revealBoardAnswer(i){
  if(!host||!game||!game.buzz||game.revealed.includes(i)||!["playing","steal"].includes(game.phase))return;
  if(game.phase==="steal"){reveal(i);awardTo(game.turn);return}
- if(game.phase==="playing"){reveal(i);if(game.revealed.length===currentQ().a.length)awardTo(game.turn);return}
+ if(game.phase==="playing"){reveal(i);if(game.revealed.length===currentQ().a.length){awardTo(game.turn);return}autoStartNextAnswer();return}
  reveal(i);
 }
 
