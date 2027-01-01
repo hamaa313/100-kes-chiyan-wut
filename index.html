@@ -366,6 +366,54 @@ body.host-view #game>.board .answers{display:grid!important;visibility:visible!i
 body.host-view #game>.board .answer{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:54px!important;padding:10px 12px!important}
 body.host-view #game>.board .answer>span{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;gap:6px!important;min-width:0!important}
 body.host-view #game>.board .answer .points{display:inline-block!important;visibility:visible!important;opacity:1!important;white-space:nowrap!important;color:#60d9e9!important;font-weight:1000!important}
+
+/* Judge mobile clarity redesign: timer, strikes, question selector and wrong-answer action */
+@media(max-width:700px){
+ body.host-view{background:radial-gradient(ellipse at top,#30216b 0,#090d24 78%)!important}
+ body.host-view .wrap{height:100dvh!important;min-height:0!important;padding:5px 7px max(8px,env(safe-area-inset-bottom))!important;gap:5px!important}
+ body.host-view #game.active{gap:5px!important}
+ body.host-view #game>.status{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:58px!important;padding:5px 8px!important;border:1px solid #8f7ce0!important;background:#111632!important}
+ body.host-view #game>.status>span:not(.timer){display:none!important}
+ body.host-view #game>.status>.timer{display:flex!important;align-items:center!important;justify-content:center!important;min-width:116px!important;min-height:48px!important;padding:3px 14px!important;border:3px solid #ffe15b!important;border-radius:13px!important;background:#070d20!important;color:#ffe15b!important;font-size:clamp(32px,8vw,44px)!important;font-weight:1000!important;line-height:1!important;letter-spacing:1px!important;text-shadow:0 0 16px #ffe15b77!important;box-shadow:0 0 15px #ffe15b33!important}
+ body.host-view .scoreboard{min-height:86px!important;gap:8px!important}
+ body.host-view .team{padding:29px 6px 6px!important;min-height:78px!important;border:2px solid #7f74bd!important;background:linear-gradient(145deg,#272052,#111a36)!important}
+ body.host-view .team.active{border-color:#ffe15b!important;box-shadow:0 0 14px #ffe15b55!important}
+ body.host-view .team-strikes{top:4px!important;inset-inline-start:50%!important;transform:translateX(50%)!important;justify-content:center!important;gap:8px!important;width:max-content!important;min-width:0!important}
+ body.host-view .team-strikes span{font-size:clamp(23px,6vw,30px)!important;line-height:1!important;color:#ff5269!important;opacity:.35!important;text-shadow:none!important}
+ body.host-view .team-strikes span.on{color:#ff253f!important;opacity:1!important;text-shadow:0 0 10px #ff1744!important}
+ body.host-view .team input{font-size:clamp(12px,3vw,15px)!important;text-align:center!important}
+ body.host-view .team .score{font-size:clamp(25px,7vw,34px)!important}
+ body.host-view #turnSpotlight{padding:5px 8px!important;margin:0!important}
+ body.host-view .board{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:9px!important;gap:7px!important;border:2px solid #9d83ef!important;background:linear-gradient(160deg,#24194c,#10152f)!important}
+ body.host-view .judge-question-picker{display:flex!important;flex:0 0 auto!important;margin:0!important;padding:9px!important;border:2px solid #ffe15b!important;background:#101a39!important}
+ body.host-view .judge-question-picker label{font-size:14px!important;color:#ffe15b!important}
+ body.host-view .judge-question-picker select{min-height:50px!important;font-size:clamp(15px,4vw,18px)!important;font-weight:850!important;border:2px solid #8d79d8!important;background:#080f25!important}
+ body.host-view .question{font-size:clamp(21px,5.7vw,29px)!important;line-height:1.35!important;min-height:65px!important;padding:7px 3px!important}
+ body.host-view .answers{flex:0 0 auto!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:minmax(58px,auto)!important;gap:7px!important;overflow:visible!important}
+ body.host-view .answer{min-height:58px!important;padding:8px!important;font-size:clamp(13px,3.3vw,16px)!important;border:2px solid #8c75d5!important;background:#241b50!important}
+ body.host-view .answer .points{font-size:clamp(12px,3vw,15px)!important;color:#63e6ff!important}
+ body.host-view #answerProgress{font-size:13px!important;padding:7px 10px!important;margin:0 auto!important}
+ body.host-view .strikes{display:flex!important;justify-content:center!important;gap:8px!important;font-size:clamp(25px,7vw,34px)!important;letter-spacing:4px!important;color:#ff3855!important}
+ body.host-view .strikes span{color:#ff3855!important;opacity:.35!important}
+ body.host-view .strikes span.on{opacity:1!important;text-shadow:0 0 12px #ff1744!important}
+ body.host-view .board>.center{margin-top:4px!important}
+ body.host-view #gameMessage{font-size:12px!important;line-height:1.35!important;max-height:42px!important}
+ body.host-view #judgeBottomControls{display:flex!important;margin:5px 0 0!important}
+ body.host-view #judgeBottomControls .judge-wrong-bottom{width:100%!important;min-height:58px!important;padding:12px!important;border:3px solid #ffb5c0!important;border-radius:14px!important;background:linear-gradient(135deg,#ff5268,#b90027)!important;color:#fff!important;font-size:clamp(17px,4.5vw,21px)!important;font-weight:1000!important;box-shadow:0 5px 0 #720019,0 0 18px #ff174455!important}
+ body.host-view .judge-quick-controls{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;margin-top:6px!important}
+ body.host-view .judge-quick-controls button{min-height:43px!important;padding:8px 5px!important;font-size:13px!important;white-space:normal!important}
+ body.host-view #phaseControls{display:contents!important}
+ body.host-view #phaseControls button{min-height:43px!important}
+ body.host-view #nextQuestionButton{grid-column:1/-1!important}
+}
+@media(max-height:740px) and (max-width:700px){
+ body.host-view #turnSpotlight{display:none!important}
+ body.host-view .board{gap:4px!important;padding:6px!important}
+ body.host-view .question{min-height:48px!important;font-size:20px!important}
+ body.host-view .answers{grid-auto-rows:minmax(47px,auto)!important}
+ body.host-view .answer{min-height:47px!important}
+}
+
 </style><style>
 /* Judge selects a different round question before the first buzzer; players see only blank slots after buzzing. */
 .judge-question-picker{display:flex;flex-direction:column;gap:7px;margin:0 0 12px;padding:10px;border:1px solid #a18be8;border-radius:13px;background:#1a123b}
