@@ -513,6 +513,39 @@ body.host-view #game>#hostPanel .judge-key-answer{min-height:48px!important;font
  body.host-view #game>.board>#question{min-height:75px!important}
 }
 
+
+/* Judge clarity and visible answer key v64 */
+body.host-view #game{display:flex!important;flex-direction:column!important;gap:14px!important;height:auto!important;min-height:0!important;overflow:visible!important}
+body.host-view #game>.status{order:1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:12px!important}
+body.host-view #game>.status .timer{grid-column:1/-1!important;grid-row:1!important;min-height:78px!important;font-size:56px!important}
+body.host-view #game>.scoreboard{order:2!important}
+body.host-view #game>#turnSpotlight{order:3!important;display:block!important;min-height:85px!important;padding:14px!important}
+body.host-view #game>.board{order:4!important;display:flex!important;flex-direction:column!important;gap:14px!important;max-height:none!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:14px!important}
+body.host-view #game>.board #judgeQuestionPicker{order:0!important;display:flex!important;flex-direction:column!important;gap:8px!important}
+body.host-view #game>.board #question{order:1!important;display:block!important;min-height:100px!important;font-size:clamp(24px,6vw,34px)!important;line-height:1.45!important}
+body.host-view #game>.board #answers{order:2!important;display:grid!important;grid-template-columns:1fr!important;gap:9px!important}
+body.host-view #game>.board #answers .answer{display:flex!important;min-height:64px!important;align-items:center!important;justify-content:space-between!important;padding:12px!important;font-size:18px!important}
+body.host-view #game>.board #strikes{order:3!important;display:flex!important;justify-content:center!important;gap:14px!important;margin:0!important;padding:12px!important;font-size:36px!important}
+body.host-view #game>.board #answerProgress{order:4!important;font-size:14px!important;margin:0 auto!important}
+body.host-view #game>.board #gameMessage{order:5!important;max-height:none!important;font-size:16px!important;line-height:1.5!important}
+body.host-view #game>.board #judgeBottomControls{order:6!important;display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+body.host-view #game>.board #judgeBottomControls button{min-height:68px!important;font-size:21px!important;font-weight:1000!important}
+body.host-view #game>.board #hostControls{order:7!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+body.host-view #game>.board #hostControls button{min-height:54px!important;font-size:17px!important}
+body.host-view #game>#hostPanel{order:5!important;display:block!important;margin:0!important;padding:16px!important}
+body.host-view #game>#hostPanel .judge-timer{display:flex!important;justify-content:space-between!important;align-items:center!important;min-height:66px!important;padding:12px!important;border:2px solid #ffe15b!important;border-radius:13px!important;background:#0c1530!important}
+body.host-view #game>#hostPanel #judgeClock{font-size:32px!important;color:#ffe15b!important}
+body.host-view #game>#hostPanel #judgeAnswerKey{display:grid!important;grid-template-columns:1fr!important;gap:9px!important;margin-top:12px!important}
+body.host-view #game>#hostPanel #judgeAnswerKey .judge-key-title{display:block!important;grid-column:1/-1!important;font-size:19px!important;font-weight:1000!important;color:#ffe16b!important;padding:10px 0!important}
+body.host-view #game>#hostPanel #judgeAnswerKey .judge-key-answer{display:flex!important;visibility:visible!important;opacity:1!important;width:100%!important;min-height:62px!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:12px!important;text-align:start!important;font-size:17px!important;font-weight:850!important;border:2px solid #7869b7!important;border-radius:12px!important;background:#171d42!important;color:#fff!important}
+body.host-view #game>#hostPanel #judgeAnswerKey .judge-key-answer:disabled{opacity:1!important;filter:none!important}
+body.host-view #game>#hostPanel #judgeAnswerKey .judge-key-answer.revealed{border-color:#37d59b!important;background:#123d39!important;color:#bfffe5!important}
+body.host-view #game>#hostPanel #judgeAnswerKey .judge-key-answer b{font-size:19px!important;color:#ffe16b!important}
+body.host-view #game>#hostPanel .small{font-size:14px!important;line-height:1.6!important}
+body.host-view #game>#hostPanel #judgeTools{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+body.host-view #game>#hostPanel #judgeTools button{min-height:54px!important;font-size:16px!important}
+@media(max-width:600px){body.host-view #game>.board #answers{grid-template-columns:1fr!important}body.host-view #game>#hostPanel #judgeAnswerKey .judge-key-answer{min-height:68px!important;font-size:16px!important}}
+
 </style><style>
 /* Judge selects a different round question before the first buzzer; players see only blank slots after buzzing. */
 .judge-question-picker{display:flex;flex-direction:column;gap:7px;margin:0 0 12px;padding:10px;border:1px solid #a18be8;border-radius:13px;background:#1a123b}
