@@ -1156,8 +1156,8 @@ function onPlayerMessage(m){
  if(m.type==="lobby"){players=m.data.players||[];if(Array.isArray(m.data.teamNames))lobbyTeamNames=m.data.teamNames;renderPlayers();const mine=players.find(p=>p.id===me?.id);if(mine){$("playerIdentity").textContent=(me.emoji||"⭐")+" "+me.name+" • "+(mine.team===0?"تیمی یەکەم":"تیمی دووەم");updateMyTeamOptions();if(!game)$("teamChangeBox").classList.remove("hidden")}return}
  if(m.type==="teamChanged"){players=m.data.players||players;const mine=players.find(p=>p.id===me?.id);if(mine)$("playerIdentity").textContent=(me.emoji||"⭐")+" "+me.name+" • "+(mine.team===0?"تیمی یەکەم":"تیمی دووەم");renderPlayers();updateMyTeamOptions();$("myTurnText").textContent="تیمت گۆڕدرا.";return}
  if(m.type==="timer"){clockLeft=Math.max(0,Number(m.data.left)||0);clockKind=m.data.kind||"answer";updateClock()}
- if(m.type==="hello"){clearTimeout(joinHandshakeTimer);resetJoinButton();me.id=m.data.id;players=m.data.players||[];renderPlayers();const mine=players.find(p=>p.id===me.id);$("playerIdentity").textContent=(me.emoji||"⭐")+" "+me.name+" • "+(mine?.team===1?"تیمی دووەم":"تیمی یەکەم");$("teamChangeBox").classList.remove("hidden");updateMyTeamOptions();$("myTurnText").textContent="بەخێربێیت "+(me.name||"")+"! دەتوانیت پێش دەستپێکردن تیمەکەت بگۆڕیت.";show("game");document.body.classList.add("remote-player-view");document.body.classList.remove("host-view","player-prebuzz");$("hostPanel").classList.add("hidden");$("playerPanel").classList.remove("hidden");$("hostControls").classList.add("hidden")}
- if(m.type==="state"){const previous=game,wasFaceoff=!!game?.faceoffStarted,oldWrong=previous?.wrongPulse||0,oldCorrect=previous?.correctPulse||0,oldRevealed=previous?.revealed?.length||0;game=m.data.game;players=m.data.players||[];$("teamChangeBox").classList.add("hidden");if(game?.wrongPulse&&game.wrongPulse!==oldWrong){showWrongFlash();playGameTone("wrong")}else if(game?.correctPulse&&game.correctPulse!==oldCorrect){playGameTone("correct")}else if((game?.revealed?.length||0)>oldRevealed){playGameTone("correct")}if(m.data.names){$("teamName0").value=m.data.names[0];$("teamName1").value=m.data.names[1]}if(game)renderGame()}
+ if(m.type==="hello"){clearTimeout(joinHandshakeTimer);resetJoinButton();me.id=m.data.id;players=m.data.players||[];renderPlayers();const mine=players.find(p=>p.id===me.id);$("playerIdentity").textContent=(me.emoji||"⭐")+" "+me.name+" • "+(mine?.team===1?"تیمی دووەم":"تیمی یەکەم");$("teamChangeBox").classList.remove("hidden");updateMyTeamOptions();$("myTurnText").textContent="بەخێربێیت "+(me.name||"")+"! دەتوانیت پێش دەستپێکردن تیمەکەت بگۆڕیت.";show("game");document.body.classList.add("remote-player-view","player-lobby-wait");document.body.classList.remove("host-view","player-prebuzz");$("hostPanel").classList.add("hidden");$("playerPanel").classList.remove("hidden");$("hostControls").classList.add("hidden")}
+ if(m.type==="state"){document.body.classList.remove("player-lobby-wait");const previous=game,wasFaceoff=!!game?.faceoffStarted,oldWrong=previous?.wrongPulse||0,oldCorrect=previous?.correctPulse||0,oldRevealed=previous?.revealed?.length||0;game=m.data.game;players=m.data.players||[];$("teamChangeBox").classList.add("hidden");if(game?.wrongPulse&&game.wrongPulse!==oldWrong){showWrongFlash();playGameTone("wrong")}else if(game?.correctPulse&&game.correctPulse!==oldCorrect){playGameTone("correct")}else if((game?.revealed?.length||0)>oldRevealed){playGameTone("correct")}if(m.data.names){$("teamName0").value=m.data.names[0];$("teamName1").value=m.data.names[1]}if(game)renderGame()}
  if(m.type==="notice"){clearTimeout(joinHandshakeTimer);$("joinMsg").textContent=m.data;$("myTurnText").textContent=m.data;updateMyTeamOptions();resetJoinButton();}
 }
 function publicPlayers(){return players.map(p=>({id:p.id,name:p.name,emoji:p.emoji||"⭐",team:p.team,host:!!p.host,connected:p.connected!==false}))}
@@ -1430,30 +1430,30 @@ body.host-view #game>.status{display:flex!important;align-items:center!important
 .judge-status-strikes{display:inline-flex!important;direction:ltr;align-items:center;gap:5px;padding:2px 7px;border:1px solid #ff5578;border-radius:9px;background:#25132f;font-size:20px;font-weight:1000}
 .judge-status-strikes span{color:#68718a}.judge-status-strikes span.on{color:#ff1744;text-shadow:0 0 9px #ff1744}
 /* Before the judge starts, show the player's own team-name entry card only. */
-body.remote-player-view:not(.host-view) #game>.buzz-corner,
-body.remote-player-view:not(.host-view) #game>.status,
-body.remote-player-view:not(.host-view) #game>.scoreboard,
-body.remote-player-view:not(.host-view) #game>#turnAnnouncement,
-body.remote-player-view:not(.host-view) #game>#turnSpotlight,
-body.remote-player-view:not(.host-view) #game>#faceoffIntro,
-body.remote-player-view:not(.host-view) #game>#judgeQuestionCard,
-body.remote-player-view:not(.host-view) #game>.board,
-body.remote-player-view:not(.host-view) #game>#faceoffBuzzOverlay{display:none!important}
-body.remote-player-view:not(.host-view) #game>#playerPanel{display:block!important;margin:12px auto!important;max-width:720px}
-body.remote-player-view:not(.host-view) #game>#playerPanel>h3,
-body.remote-player-view:not(.host-view) #game>#playerPanel>.player-identity,
-body.remote-player-view:not(.host-view) #game>#playerPanel>#teamChangeBox,
-body.remote-player-view:not(.host-view) #game>#playerPanel>#playerStrikes,
-body.remote-player-view:not(.host-view) #game>#playerPanel>#playerTurnSpotlight,
-body.remote-player-view:not(.host-view) #game>#playerPanel>#myTurnText,
-body.remote-player-view:not(.host-view) #game>#playerPanel>#playerAction,
-body.remote-player-view:not(.host-view) #game>#playerPanel>#playerTurnStatus{display:none!important}
-body.remote-player-view:not(.host-view) #game>#playerPanel>#gameLobbyRoster{display:block!important;margin:0!important}
-body.remote-player-view:not(.host-view) #game>#playerPanel>#gameLobbyRoster>.small{display:none!important}
-body.remote-player-view:not(.host-view) #game>#playerPanel>#gameLobbyRoster .lobby-teams{display:block!important}
-body.remote-player-view:not(.host-view) #game>#playerPanel>#gameLobbyRoster .lobby-team{display:none!important}
-body.remote-player-view:not(.host-view) #game>#playerPanel>#gameLobbyRoster .lobby-team:has(.lobby-team-name-input){display:block!important}
-body.remote-player-view:not(.host-view) #game>#playerPanel .lobby-team-name-label{display:block;text-align:center;font-weight:900;margin-bottom:8px}
-body.remote-player-view:not(.host-view) #game>#playerPanel .lobby-team-name-input{display:block;width:100%;margin:0 auto 10px;text-align:center;font-size:19px;font-weight:900;border:2px solid #ffe15b;border-radius:12px;padding:12px}
+body.player-lobby-wait #game>.buzz-corner,
+body.player-lobby-wait #game>.status,
+body.player-lobby-wait #game>.scoreboard,
+body.player-lobby-wait #game>#turnAnnouncement,
+body.player-lobby-wait #game>#turnSpotlight,
+body.player-lobby-wait #game>#faceoffIntro,
+body.player-lobby-wait #game>#judgeQuestionCard,
+body.player-lobby-wait #game>.board,
+body.player-lobby-wait #game>#faceoffBuzzOverlay{display:none!important}
+body.player-lobby-wait #game>#playerPanel{display:block!important;margin:12px auto!important;max-width:720px}
+body.player-lobby-wait #game>#playerPanel>h3,
+body.player-lobby-wait #game>#playerPanel>.player-identity,
+body.player-lobby-wait #game>#playerPanel>#teamChangeBox,
+body.player-lobby-wait #game>#playerPanel>#playerStrikes,
+body.player-lobby-wait #game>#playerPanel>#playerTurnSpotlight,
+body.player-lobby-wait #game>#playerPanel>#myTurnText,
+body.player-lobby-wait #game>#playerPanel>#playerAction,
+body.player-lobby-wait #game>#playerPanel>#playerTurnStatus{display:none!important}
+body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster{display:block!important;margin:0!important}
+body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster>.small{display:none!important}
+body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .lobby-teams{display:block!important}
+body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .lobby-team{display:none!important}
+body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .lobby-team:has(.lobby-team-name-input){display:block!important}
+body.player-lobby-wait #game>#playerPanel .lobby-team-name-label{display:block;text-align:center;font-weight:900;margin-bottom:8px}
+body.player-lobby-wait #game>#playerPanel .lobby-team-name-input{display:block;width:100%;margin:0 auto 10px;text-align:center;font-size:19px;font-weight:900;border:2px solid #ffe15b;border-radius:12px;padding:12px}
 @media(max-width:600px){.judge-status-strikes{font-size:18px;padding:2px 5px}}
 </style></body></html>
