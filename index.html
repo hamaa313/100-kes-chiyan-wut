@@ -217,9 +217,9 @@ function nextRound(first=false){
 }
 function phaseText(){return ({faceoff:"فەیس ئۆف: دوو یاریکەر بیزەر دەگرن؛ یەکەم کەس وەڵام دەدات.",faceoffAnswer:"یاریکەر بە دەنگ وەڵام دەدات؛ دادوەر لەسەر وەڵامی هاوتا بکات یان هەڵە دیاری بکات.",faceoffRetry:"یاریکەری تیمی بەرامبەر بیزەر دەگرێت و وەڵام دەدات.",decision:"١٥ چرکە: تیمی براوە هەڵدەبژێرێت یاری بکات یان پاس بدات.",playing:"یاریکەری نۆرەکە بیزەر دەگرێت و بە دەنگ وەڵام دەدات.",steal:"تیمی بەرامبەر بیزەر دەگرێت؛ یەک وەڵام بۆ دزی هەموو خاڵەکان.",done:"خول تەواو بوو؛ پرسیاری داهاتوو هەڵبژێرە."})[game.phase]||""}
 function phaseButtons(){
- if(game.phase==="faceoff"||game.phase==="faceoffRetry")return '<span class="small">دوو یاریکەری دیاریکراو لە مۆبایلەکانیان بیزەر دەگرن؛ دادوەر تەنها پرسیار دەخوێنێتەوە.</span>';
- if(game.phase==="faceoffAnswer"||game.phase==="playing"||game.phase==="steal")return '<span class="small">'+(game.buzzName?("🎤 بیزەر: "+esc(game.buzzName)):"چاوەڕێی بیزەر")+' — یاریکەر وەڵامەکە بە دەنگ دەڵێت؛ لەسەر وەڵامی گونجاو بکە یان هەڵە دابگرە.</span>';
- if(game.phase==="decision")return '<span class="small">ماوەی بڕیار: ١٥ چرکە</span><button onclick="decision(\'play\')">▶ تیمەکەم یاری دەکات</button><button class="secondary" onclick="decision(\'pass\')">↪ پاس دەدەین</button>';
+ if(game.phase==="faceoff"||game.phase==="faceoffRetry")return '<span class="small">دوو یاریکەری دیاریکراو لە مۆبایلەکانیان بیزەر دەگرن؛ دادوەر پرسیار دەخوێنێتەوە و تەنها وەڵامی ڕاست یان هەڵە پشتڕاست دەکاتەوە.</span>';
+ if(game.phase==="faceoffAnswer"||game.phase==="playing"||game.phase==="steal")return '<span class="small">'+(game.buzzName?("🎤 بیزەر: "+esc(game.buzzName)):"چاوەڕێی بیزەر")+' — یاریکەر بە دەنگ وەڵام دەدات؛ دادوەر تەنها وەڵامی هاوتا ئاشکرا دەکات یان Strike تۆمار دەکات.</span>';
+ if(game.phase==="decision")return room==="LOCAL"?'<span class="small">یاریکەری براوە بڕیار دەدات؛ دادوەر تەنها بڕیارەکە تۆمار دەکات. ماوە: ١٥ چرکە</span><button onclick="decision(\'play\')">▶ یاری بکەین</button><button class="secondary" onclick="decision(\'pass\')">↪ پاس بدەین</button>':'<span class="small">تەنها '+esc(game.buzzName)+' لە مۆبایلەکەی خۆی یاری یان پاس هەڵدەبژێرێت. دادوەر ناتوانێت لە جیاتی تیمەکە بڕیار بدات.</span>';
  return "";
 }
 function currentPlayer(team){if(!game?.teamPlayers?.[team]?.length)return null;return game.teamPlayers[team][(game.activeIndex?.[team]||0)%game.teamPlayers[team].length]}
