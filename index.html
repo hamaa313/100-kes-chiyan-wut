@@ -900,6 +900,17 @@ body.remote-player-view #playerStrikes{display:none!important}
 .round-next-step small{display:block;font-size:13px;color:#d9e5ff}
 @keyframes roundSummaryFade{from{opacity:0}to{opacity:1}}@keyframes roundCardRise{from{opacity:0;transform:translateY(35px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes roundNextPulse{from{transform:scale(.94);text-shadow:0 0 5px #ffe15b}to{transform:scale(1.07);text-shadow:0 0 24px #ffe15b}}
 @media(prefers-reduced-motion:reduce){#roundSummaryOverlay.show,.round-summary-card,.round-next-step{animation:none!important}}
+</style><style id="player-screen-answer-bottom-cleanup-v82">
+/* Player view: keep only the answer slots and the essential buzzer below them. */
+body.remote-player-view #game>.board>*:not(#answers){display:none!important}
+body.remote-player-view #game>.board{margin:0!important;padding:0!important;gap:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.remote-player-view #game>.board #answers{margin:0!important;padding:0!important}
+body.remote-player-view #game>.board #answers .answer{margin:0!important}
+body.remote-player-view #playerPanel{display:block!important;order:5!important;margin:5px 0 0!important;padding:0!important;min-height:0!important;gap:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.remote-player-view #playerPanel>*:not(#buzzer){display:none!important}
+body.remote-player-view #playerPanel #buzzer{display:block!important;width:100%!important;margin:0!important;min-height:clamp(68px,12vh,96px)!important}
+body.remote-player-view #faceoffBuzzOverlay{z-index:100!important}
+body.remote-player-view #game>.status #statusStrikes{display:flex!important}
 </style></head><body>
 <div id="introSplash" role="dialog" aria-label="100prsyar intro"><div class="intro-inner"><div class="intro-mark">100</div><div class="intro-title">100prsyar</div><div class="intro-sub">یارییەکە دەست پێدەکات...</div><div class="intro-credit">CREATED BY</div><div class="intro-creators" aria-label="Created by Arinia and Hama313"><span>ARINIA</span><b>&amp;</b><span>HAMA313</span></div><div id="introProgress"></div><button class="intro-skip" onclick="skipIntro()">بازدان</button></div></div>
 
