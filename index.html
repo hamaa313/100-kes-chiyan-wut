@@ -628,6 +628,52 @@ body.host-view #game>#hostPanel .judge-timer{min-height:66px!important}
 .host-view #randomQuestionButton:disabled{opacity:.45!important}
 @media(max-width:600px){.judge-scoreboard{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr)!important;gap:5px!important}.judge-scoreboard .team{padding:8px 4px!important}.round-center{padding:6px 2px}.round-center b{font-size:20px}.judge-scoreboard .team-strikes{gap:5px!important}}
 </style>
+
+<style id="judge-clean-minimal-v70">
+/* Minimal judge screen: only the scoreboard, round, player, timer, question,
+   selectable answers, wrong-answer action and one-tap question change. */
+body.host-view .foot,
+body.host-view #game>.status span:not(.timer),
+body.host-view #gameMessage,
+body.host-view #answerProgress,
+body.host-view #judgeQuestionCard .judge-section-heading,
+body.host-view #judgeAnswerCard .judge-section-heading,
+body.host-view #hostPanel,
+body.host-view #judgeBottomControls,
+body.host-view #timerToggle,
+body.host-view #hostControls button[onclick="editQuestion()"],
+body.host-view #nextQuestionButton,
+body.host-view #phaseControlsLegacy,
+body.host-view #aiHint,
+body.host-view #gamePlayers {display:none!important}
+body.host-view #game>.status{display:flex!important;justify-content:center!important;min-height:36px!important;padding:3px 8px!important;margin:0!important}
+body.host-view #game>.status .timer{display:block!important;font-size:clamp(22px,4vh,30px)!important;line-height:1.1!important}
+body.host-view #judgeQuestionCard{order:4!important;margin:0!important;padding:12px!important}
+body.host-view #judgeQuestionCard .question{min-height:clamp(90px,16vh,150px)!important;margin:0!important;padding:14px!important;font-size:clamp(22px,4.5vw,34px)!important;line-height:1.4!important}
+body.host-view #turnSpotlight{order:3!important;margin:0!important;padding:8px 10px!important;min-height:0!important}
+body.host-view #turnSpotlight .turn-caption{display:none!important}
+body.host-view #turnSpotlight .turn-name{font-size:clamp(21px,4vw,30px)!important;margin:0!important}
+body.host-view #turnSpotlight .turn-team{display:none!important}
+body.host-view #game>.board{display:flex!important;order:5!important;flex:0 0 auto!important;gap:8px!important;margin:0!important;padding:10px!important;overflow:visible!important}
+body.host-view #judgeQuestionPicker{order:0!important;margin:0!important}
+body.host-view #randomQuestionButton{min-height:42px!important;width:100%!important}
+body.host-view #game>.board .answers{display:none!important}
+body.host-view #game>#judgeAnswerCard{order:6!important;margin:0!important;padding:10px!important}
+body.host-view #game>#judgeAnswerCard #judgeAnswerKey{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+body.host-view #game>#judgeAnswerCard .judge-key-answer{min-height:48px!important;padding:9px 11px!important;font-size:clamp(13px,2.2vw,17px)!important}
+body.host-view #hostControls{display:flex!important;order:1!important;justify-content:center!important;margin:0!important}
+body.host-view #judgeWrongQuick{display:block!important;min-height:46px!important;width:100%!important;font-size:16px!important}
+body.host-view #phaseControls{display:contents!important}
+body.host-view #winner{order:7!important}
+@media(max-width:600px){
+ body.host-view .wrap{padding:6px!important}
+ body.host-view #game.active{gap:7px!important}
+ body.host-view #judgeQuestionCard{padding:9px!important}
+ body.host-view #judgeQuestionCard .question{min-height:90px!important;padding:10px!important}
+ body.host-view #game>#judgeAnswerCard #judgeAnswerKey{grid-template-columns:1fr 1fr!important;gap:6px!important}
+ body.host-view #game>#judgeAnswerCard .judge-key-answer{min-height:43px!important;padding:7px!important;font-size:12px!important}
+}
+</style>
 </head><body>
 <div id="introSplash" role="dialog" aria-label="100prsyar intro"><div class="intro-inner"><div class="intro-mark">100</div><div class="intro-title">100prsyar</div><div class="intro-sub">یارییەکە دەست پێدەکات...</div><div class="intro-credit">CREATED BY</div><div class="intro-creators" aria-label="Created by Arinia and Hama313"><span>ARINIA</span><b>&amp;</b><span>HAMA313</span></div><div id="introProgress"></div><button class="intro-skip" onclick="skipIntro()">بازدان</button></div></div>
 
