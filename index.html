@@ -143,6 +143,69 @@ button.secondary{background:linear-gradient(135deg,#513b8c,#342466);border:1px s
 
 /* Full-screen round and championship celebrations */
 .win-celebration{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 35%,rgba(57,37,104,.97),rgba(7,10,26,.985) 72%);overflow:hidden;direction:rtl;text-align:center;color:#fff}.win-celebration.show{display:flex;animation:winFadeIn .35s ease both}.win-celebration:before,.win-celebration:after{content:"✨ 🎉 ⭐ 🎊 ✨";position:absolute;left:-10%;right:-10%;font-size:clamp(24px,5vw,56px);letter-spacing:clamp(8px,3vw,32px);opacity:.7;animation:winConfetti 5s linear infinite;pointer-events:none}.win-celebration:before{top:7%}.win-celebration:after{bottom:7%;animation-delay:-2.5s}.win-celebration-card{position:relative;z-index:1;width:min(920px,100%);padding:clamp(20px,5vw,48px) clamp(16px,4vw,40px);border:2px solid rgba(255,255,255,.25);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.06));box-shadow:0 25px 90px rgba(0,0,0,.5);backdrop-filter:blur(10px);animation:winCardPop .7s cubic-bezier(.2,1.4,.4,1) both}.win-celebration.epic{background:radial-gradient(circle at 50% 42%,rgba(126,74,12,.98),rgba(23,9,38,.99) 70%)}.win-celebration.epic .win-celebration-card{border-color:#ffe08a;box-shadow:0 0 35px rgba(255,207,75,.5),0 25px 100px #0008}.win-emojis{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,60px);margin:8px 0 18px}.win-emoji{font-size:clamp(76px,18vw,150px);line-height:1;filter:drop-shadow(0 12px 15px #0008);animation:winEmojiBounce 1.1s ease-in-out infinite alternate}.win-emoji.loser{animation:winCry 1.2s ease-in-out infinite alternate}.win-vs{font-size:clamp(20px,4vw,38px);font-weight:1000;color:#ffe58b;text-shadow:0 3px 15px #000}.win-kicker{font-size:clamp(15px,3vw,22px);font-weight:800;color:#ffe58b;margin-bottom:8px}.win-title{font-size:clamp(32px,8vw,70px);line-height:1.12;font-weight:1000;margin:8px 0 12px;text-shadow:0 5px 22px #0008}.win-team{font-size:clamp(22px,5vw,38px);font-weight:900;color:#fff;margin:8px 0}.win-points{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:14px auto;padding:12px 25px;border-radius:999px;background:linear-gradient(90deg,#ffcf48,#fff0a8);color:#382100;font-size:clamp(24px,6vw,46px);font-weight:1000;box-shadow:0 8px 30px #ffc83d55;animation:winPointPulse .9s ease-in-out infinite alternate}.win-subtitle{font-size:clamp(15px,3vw,22px);opacity:.9;margin:8px auto 18px;max-width:700px}.win-close{border:1px solid #ffffff66;border-radius:999px;background:#ffffff20;color:white;padding:11px 26px;font-weight:800;font-size:16px;cursor:pointer}.win-close:active{transform:scale(.96)}@keyframes winFadeIn{from{opacity:0}to{opacity:1}}@keyframes winCardPop{0%{opacity:0;transform:scale(.55) rotate(-4deg)}70%{transform:scale(1.04) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}@keyframes winEmojiBounce{from{transform:translateY(8px) rotate(-8deg) scale(.95)}to{transform:translateY(-14px) rotate(8deg) scale(1.1)}}@keyframes winCry{from{transform:translateY(0) rotate(7deg)}to{transform:translateY(10px) rotate(-7deg)}}@keyframes winPointPulse{from{transform:scale(.96)}to{transform:scale(1.07)}}@keyframes winConfetti{0%{transform:translateY(-15px) rotate(0);opacity:.1}40%{opacity:.85}100%{transform:translateY(25px) rotate(18deg);opacity:.1}}@media(prefers-reduced-motion:reduce){.win-celebration,.win-celebration *{animation:none!important;transition:none!important}}
+
+/* Clean role-based game screens */
+@media (max-width:700px){
+  body.remote-player-view>header{display:none}
+  body.remote-player-view .wrap{padding:8px 10px 24px;max-width:620px}
+  body.remote-player-view .foot{display:none}
+}
+body.remote-player-view #game>.status{display:flex;justify-content:center;margin:8px 0 12px;padding:10px;border:0;background:transparent}
+body.remote-player-view #game>.status>span:not(#clock){display:none!important}
+body.remote-player-view #game>.status #clock{font-size:clamp(34px,9vw,54px);line-height:1.1;color:#ffe15b;background:#251747;border:2px solid #ffe15b;border-radius:18px;padding:8px 28px;box-shadow:0 7px 0 #09051c}
+body.remote-player-view #game>.scoreboard,
+body.remote-player-view #gameLobbyRoster,
+body.remote-player-view #teamChangeBox,
+body.remote-player-view #myTurnText,
+body.remote-player-view #playerIdentity,
+body.remote-player-view #playerAction,
+body.remote-player-view #playerPanel h3,
+body.remote-player-view #playerTurnStatus,
+body.remote-player-view #gameMessage,
+body.remote-player-view #strikes,
+body.remote-player-view #answers,
+body.remote-player-view #judgeBottomControls,
+body.remote-player-view #hostPanel,
+body.remote-player-view #hostControls,
+body.remote-player-view #categoryName,
+body.remote-player-view #winner{display:none!important}
+body.remote-player-view #turnSpotlight{display:block!important;margin:10px 0 16px;padding:18px 12px;border:2px solid #ffe15b;border-radius:22px;background:linear-gradient(145deg,#39266e,#1a123c);box-shadow:0 10px 28px #0006;text-align:center}
+body.remote-player-view #turnSpotlight .turn-caption{font-size:15px;color:#e4d9ff}
+body.remote-player-view #turnSpotlight .turn-name{font-size:clamp(28px,7vw,44px);color:#ffe15b;margin-top:5px}
+body.remote-player-view #turnSpotlight .turn-team{font-size:15px}
+body.remote-player-view #game>.board{margin:10px 0 14px;padding:clamp(18px,5vw,30px);border:2px solid #9b83df;border-radius:24px;min-height:170px;display:flex;flex-direction:column;justify-content:center}
+body.remote-player-view #game>.board .question{font-size:clamp(25px,6vw,38px);line-height:1.55;min-height:125px;margin:0;color:#fff;text-shadow:0 2px 14px #0005}
+body.remote-player-view #playerPanel{display:flex!important;flex-direction:column;align-items:center;gap:12px;text-align:center;margin:12px 0;padding:16px;background:transparent;border:0;box-shadow:none}
+body.remote-player-view #playerPanel #playerTurnStatus{display:block!important;font-size:clamp(16px,4vw,20px);font-weight:850;color:#e7dcff;margin:4px 0 8px}
+body.remote-player-view #buzzer{width:100%;max-width:520px;min-height:clamp(105px,20vh,165px);font-size:clamp(34px,8vw,52px);border-radius:28px;background:linear-gradient(135deg,#42e69a,#16b978);color:#082b20;border:4px solid #ffe15b;box-shadow:0 9px 0 #805b22,0 0 28px #36e49a55}
+body.remote-player-view #buzzer:disabled{opacity:.45;filter:grayscale(.65);box-shadow:none}
+body.remote-player-view #buzzer.hidden{display:none!important}
+body.remote-player-view #decisionOverlay.show{z-index:10003}
+body.remote-player-view #faceoffIntro{z-index:10004}
+body.host-view #game>.status{justify-content:space-between;gap:7px;padding:8px 10px}
+body.host-view #game>.status>span{font-size:13px}
+body.host-view #game>.scoreboard{margin:8px 0 12px}
+body.host-view #game>.board{padding:14px}
+body.host-view #game>.board .answers{display:none!important}
+body.host-view #game>.board .question{min-height:58px;margin-bottom:6px}
+body.host-view #game>.board .strikes{margin:5px 0 8px}
+body.host-view #game>.board #gameMessage{display:none}
+body.host-view #game>.board #judgeBottomControls{margin-top:8px}
+body.host-view #hostPanel{margin-top:10px;padding:14px}
+body.host-view #hostPanel>h3{margin:0 0 8px}
+body.host-view #hostPanel>p,
+body.host-view #hostPanel .ai-result,
+body.host-view #judgeTools,
+body.host-view #gamePlayers{display:none!important}
+body.host-view #hostPanel .judge-timer{margin:6px 0 10px;padding:8px 12px}
+body.host-view #hostPanel .judge-timer strong{font-size:26px}
+body.host-view .judge-answer-key{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+body.host-view .judge-key-answer{min-height:48px;padding:9px 11px;border-radius:12px;font-size:14px}
+@media(max-width:520px){
+ body.host-view .judge-answer-key{grid-template-columns:1fr}
+ body.host-view #game>.status{justify-content:space-around}
+}
+
 </style></head><body>
 <div id="introSplash" role="dialog" aria-label="100prsyar intro"><div class="intro-inner"><div class="intro-mark">100</div><div class="intro-title">100prsyar</div><div class="intro-sub">یارییەکە دەست پێدەکات...</div><div class="intro-credit">CREATED BY</div><div class="intro-creators" aria-label="Created by Arinia and Hama313"><span>ARINIA</span><b>&amp;</b><span>HAMA313</span></div><div id="introProgress"></div><button class="intro-skip" onclick="skipIntro()">بازدان</button></div></div>
 
@@ -392,7 +455,7 @@ function phaseButtons(){
 function currentPlayer(team){if(!game?.teamPlayers?.[team]?.length)return null;return game.teamPlayers[team][(game.activeIndex?.[team]||0)%game.teamPlayers[team].length]}
 function advancePlayer(team){if(game?.teamPlayers?.[team]?.length)game.activeIndex[team]=(game.activeIndex[team]+1)%game.teamPlayers[team].length}
 function renderGame(){
- if(!game)return;const q=currentQ();if(!q)return;
+ if(!game)return;document.body.classList.toggle("remote-player-view",!host);document.body.classList.toggle("host-view",!!host);const q=currentQ();if(!q)return;
  if(game.phase==="faceoff"&&game.faceoffStarted&&!game.faceoffReady){const intro=$("faceoffIntro"),pair=game.teamPlayers.map((team,t)=>team[game.activeIndex[t]%team.length]);const key=[game.round,...pair.map(p=>p?.id||"")].join("|");if(intro&&intro.dataset.animationKey!==key){intro.dataset.animationKey=key;$("faceoffNames").innerHTML='<div class="faceoff-battle"><div class="faceoff-fighter"><span class="faceoff-fighter-emoji">'+esc(pair[0]?.emoji||"⭐")+'</span><span class="faceoff-fighter-name">'+esc(pair[0]?.name||"")+'</span><span class="faceoff-fighter-team">'+esc(game.teamNames[0])+'</span></div><div class="faceoff-clash">⚡💥⚡</div><div class="faceoff-fighter"><span class="faceoff-fighter-emoji">'+esc(pair[1]?.emoji||"⭐")+'</span><span class="faceoff-fighter-name">'+esc(pair[1]?.name||"")+'</span><span class="faceoff-fighter-team">'+esc(game.teamNames[1])+'</span></div></div>';$("faceoffIntro").classList.remove("hidden");clearTimeout(window.__faceoffHideTimer);window.__faceoffHideTimer=setTimeout(()=>intro.classList.add("hidden"),2450)}}else if(game.phase!=="faceoff")$("faceoffIntro")?.classList.add("hidden");
  $("roundNo").textContent=game.round+1;$("categoryName").textContent=q.cat;$("multiplier").textContent="×"+game.multiplier;$("currentBank").textContent=game.bank;
  $("score0").textContent=game.scores[0];$("score1").textContent=game.scores[1];$("team0").classList.toggle("active",game.turn===0);$("team1").classList.toggle("active",game.turn===1);
