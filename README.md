@@ -21,7 +21,7 @@ https://hamaa313.github.io/100-kes-chiyan-wut/
 ## Included
 
 - Sorani Kurdish, right-to-left interface.
-- 14 free categories and 70 curated questions (5 per category) in this build.
+- 14 free categories and 112 curated questions (8 per category) in this build.
 - 6–10 round match setup, answer timers, buzzer sounds, strikes, steal, scoring and final results.
 - Up to 10 players online (5 per team), five visible team slots, player-controlled team switching before the judge starts, invite code, share link, WhatsApp share and QR code.
 - No sign-up, subscriptions or premium locks. Each team is limited to five players.
