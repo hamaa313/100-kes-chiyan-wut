@@ -359,6 +359,13 @@ body.host-view{overflow:hidden}
 .team-switch-box{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%;margin:10px 0}
 .team-switch-button{min-height:46px;padding:10px 20px;border-radius:14px;background:linear-gradient(110deg,#39d98a,#38bdf8);color:#07182a;font-weight:1000;box-shadow:0 7px 22px #39d98a44}
 .team-switch-button:active{transform:scale(.97)}
+
+/* Judge board: always show the question and every answer with its points inside each slot. */
+body.host-view #game>.board .question{display:grid!important;visibility:visible!important;opacity:1!important}
+body.host-view #game>.board .answers{display:grid!important;visibility:visible!important;opacity:1!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
+body.host-view #game>.board .answer{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:54px!important;padding:10px 12px!important}
+body.host-view #game>.board .answer>span{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;gap:6px!important;min-width:0!important}
+body.host-view #game>.board .answer .points{display:inline-block!important;visibility:visible!important;opacity:1!important;white-space:nowrap!important;color:#60d9e9!important;font-weight:1000!important}
 </style></head><body>
 <div id="introSplash" role="dialog" aria-label="100prsyar intro"><div class="intro-inner"><div class="intro-mark">100</div><div class="intro-title">100prsyar</div><div class="intro-sub">یارییەکە دەست پێدەکات...</div><div class="intro-credit">CREATED BY</div><div class="intro-creators" aria-label="Created by Arinia and Hama313"><span>ARINIA</span><b>&amp;</b><span>HAMA313</span></div><div id="introProgress"></div><button class="intro-skip" onclick="skipIntro()">بازدان</button></div></div>
 
