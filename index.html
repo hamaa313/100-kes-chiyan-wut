@@ -789,7 +789,69 @@ body.host-view .wrap,body.remote-player-view .wrap{width:100%!important;max-widt
  .remote-player-view #game>.board .answer{min-height:45px!important}
  .remote-player-view #game>.status .timer{min-width:145px!important;font-size:34px!important}
 }
-</style></head><body>
+</style>
+<style id="round-auto-advance-and-clean-game-v78">
+/* Round progression and clear judge/player layouts */
+body.host-view #game>.status{order:1!important}
+body.host-view #game>#judgeQuestionCard{order:2!important;width:100%!important}
+body.host-view #game>#judgeAnswerCard{order:3!important;width:100%!important}
+body.host-view #game>#judgeBottomControls{order:4!important;display:flex!important;flex-wrap:nowrap!important;gap:10px!important;width:100%!important;margin:0!important}
+body.host-view #game>#judgeBottomControls .judge-wrong-bottom,
+body.host-view #game>#judgeBottomControls .judge-change-question{flex:1 1 0!important;min-width:0!important;width:auto!important;min-height:58px!important;font-size:clamp(14px,3.5vw,19px)!important}
+body.host-view #game>#judgeBottomControls .judge-wrong-bottom{background:linear-gradient(135deg,#ff536c,#bd002b)!important;color:#fff!important;border:2px solid #ffb2c0!important;box-shadow:0 5px 0 #760019!important}
+body.host-view #game>#judgeBottomControls .judge-change-question{background:linear-gradient(135deg,#fff06a,#ffbd32)!important;color:#241632!important;border:2px solid #fff3a3!important;box-shadow:0 5px 0 #a56a16!important}
+body.host-view #game>.scoreboard{order:5!important}
+body.host-view #game>#turnSpotlight{order:6!important}
+body.host-view #game>.board{display:contents!important}
+body.host-view #gameMessage,body.host-view #answerProgress,
+body.host-view #judgeAnswerCard .data-integrity-note,
+body.host-view #judgeQuestionCard .judge-section-heading,
+body.host-view #judgeAnswerCard .judge-section-heading,
+body.host-view #hostPanel,body.host-view #hostControls,
+body.host-view .foot{display:none!important}
+body.host-view #judgeAnswerCard #judgeAnswerKey{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+body.host-view #judgeAnswerCard .judge-key-answer{min-height:52px!important}
+body.remote-player-view #game>.status{order:1!important;display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;align-items:center!important;gap:7px!important;min-height:54px!important;padding:5px 8px!important}
+body.remote-player-view #game>.status>span:not(.timer){display:none!important}
+body.remote-player-view #game>.status .timer{flex:0 0 auto!important;font-size:clamp(26px,6vw,36px)!important}
+body.remote-player-view #playerTurnSpotlight{display:flex!important;flex:1 1 auto!important;min-width:0!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;margin:0!important;padding:4px 7px!important;border:1px solid #ffd928!important;border-radius:10px!important;background:#0a1d3d!important;box-shadow:none!important;text-align:right!important}
+body.remote-player-view #playerTurnSpotlight .player-turn-caption,
+body.remote-player-view #playerTurnSpotlight .player-turn-team{display:none!important}
+body.remote-player-view #playerTurnSpotlight .player-turn-names{font-size:clamp(11px,2.8vw,16px)!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+body.remote-player-view #game>.scoreboard{order:2!important}
+body.remote-player-view #game>#judgeQuestionCard{order:3!important;margin:6px 0!important;padding:12px!important}
+body.remote-player-view #game>#judgeQuestionCard .question{min-height:clamp(100px,18vh,180px)!important;font-size:clamp(23px,5vw,34px)!important;line-height:1.4!important}
+body.remote-player-view #game>.board{order:4!important;display:flex!important;flex-direction:column!important;gap:7px!important;margin:0!important;padding:8px!important}
+body.remote-player-view #game>.board #answers{display:grid!important;grid-template-columns:1fr!important;gap:7px!important}
+body.remote-player-view #game>.board #answers .answer{min-height:clamp(40px,7vh,58px)!important;padding:7px 10px!important}
+body.remote-player-view #playerPanel{order:5!important;display:flex!important;flex-direction:column!important;gap:8px!important;margin-top:8px!important;padding:8px!important}
+body.remote-player-view #playerPanel h3,
+body.remote-player-view #playerIdentity,
+body.remote-player-view #gameLobbyRoster,
+body.remote-player-view #teamChangeBox,
+body.remote-player-view #playerStrikes,
+body.remote-player-view #myTurnText,
+body.remote-player-view #playerTurnStatus,
+body.remote-player-view #playerAction,
+body.remote-player-view #playerPanel p,
+body.remote-player-view #gameMessage,
+body.remote-player-view #answerProgress,
+body.remote-player-view .foot{display:none!important}
+body.remote-player-view #playerPanel .buzzer{display:block!important;min-height:clamp(68px,12vh,100px)!important;font-size:clamp(26px,6vw,40px)!important}
+body.remote-player-view #game>#judgeAnswerCard,
+body.remote-player-view #game>#hostPanel,
+body.remote-player-view #game>#judgeBottomControls{display:none!important}
+@media(max-width:520px){
+ body.host-view #game>#judgeAnswerCard #judgeAnswerKey{grid-template-columns:1fr 1fr!important;gap:6px!important}
+ body.host-view #game>#judgeAnswerCard .judge-key-answer{min-height:45px!important;padding:7px!important;font-size:12px!important}
+ body.host-view #game>#judgeBottomControls{gap:6px!important}
+ body.host-view #game>#judgeBottomControls .judge-wrong-bottom,body.host-view #game>#judgeBottomControls .judge-change-question{min-height:52px!important;font-size:13px!important;padding:7px 5px!important}
+ body.remote-player-view #game>.scoreboard .team{min-height:82px!important}
+ body.remote-player-view #game>.status{gap:4px!important}
+ body.remote-player-view #playerTurnSpotlight .player-turn-names{font-size:11px!important}
+}
+</style>
+</head><body>
 <div id="introSplash" role="dialog" aria-label="100prsyar intro"><div class="intro-inner"><div class="intro-mark">100</div><div class="intro-title">100prsyar</div><div class="intro-sub">یارییەکە دەست پێدەکات...</div><div class="intro-credit">CREATED BY</div><div class="intro-creators" aria-label="Created by Arinia and Hama313"><span>ARINIA</span><b>&amp;</b><span>HAMA313</span></div><div id="introProgress"></div><button class="intro-skip" onclick="skipIntro()">بازدان</button></div></div>
 
 <div id="decisionOverlay" class="decision-overlay" aria-live="assertive"><div class="decision-heading">تیمی براوە، بڕیاری خۆت هەڵبژێرە</div><div class="decision-choices"><button id="decisionPlay" class="decision-choice decision-play"><span class="decision-icon" aria-hidden="true">🏆⚡</span><span class="decision-word">PLAY</span><span class="decision-kurdish">▶ یاری بکەین</span></button><button id="decisionPass" class="decision-choice decision-pass"><span class="decision-icon" aria-hidden="true">🛡️🚀</span><span class="decision-word">PASS</span><span class="decision-kurdish">↪ پاس بدەین</span></button></div><div id="decisionWaiting" class="decision-waiting"></div></div><div id="wrongFlash" class="wrong-flash" aria-live="assertive"><div class="wrong-flash-mark">✖</div><div class="wrong-flash-label">هەڵە! WRONG ANSWER</div></div><div id="stealIntro" class="steal-intro"><div class="steal-card"><div class="steal-icon">⚡</div><div class="steal-title">کاتی دزیی خاڵەکانە!</div><div id="stealTeamName" class="steal-team"></div><div class="steal-sub">یەک وەڵام بدەن بۆ وەرگرتنی هەموو خاڵەکان</div></div></div>
@@ -1058,9 +1120,13 @@ function currentQ(){return game&&game.pool[game.round]}
 function checkpoint(){if(!game)return;undoStack.push(JSON.stringify(game));if(undoStack.length>30)undoStack.shift()}
 function undo(){if(!host||!undoStack.length)return;game=JSON.parse(undoStack.pop());renderGame();broadcastState();$("gameMessage").textContent="دوایین کردار گەڕێندرایەوە."}
 function nextRound(first=false){
- if(game?.finished&&!first)return;stopClock();clearTimeout(autoNextTimer);clearInterval(autoNextInterval);autoNextTimer=null;autoNextInterval=null;if(!game)return;game.activeIndex=[Math.floor(Math.random()*game.teamPlayers[0].length),Math.floor(Math.random()*game.teamPlayers[1].length)];game.faceoffUsed=[false,false];game.faceoffStarted=false;game.faceoffReady=false;game.faceoffSubmittedId=null;game.pendingAnswerId=null;game.aiCandidate=-1;game.aiHint="پرسیاری نوێ ئامادەیە؛ تیمەکان ئامادە بن.";
+ if(game?.finished&&!first)return;
+ stopClock();clearTimeout(autoNextTimer);clearInterval(autoNextInterval);autoNextTimer=null;autoNextInterval=null;
+ if(!game)return;
  if(!first){if(game.round+1>=game.pool.length){finish();return}game.round++}
- game.bank=0;game.strikes=0;game.strikeCounts=[0,0];game.revealed=[];game.buzz=null;game.buzzName="";game.buzzTeam=null;game.phase="faceoff";game.turn=(game.startTeam+game.round)%2;game.multiplier=game.round===game.pool.length-1?3:game.round===game.pool.length-2?2:1;
+ game.activeIndex=game.teamPlayers.map((team,t)=>{const previous=Number(game.activeIndex?.[t]||0);return team.length?(previous+1)%team.length:0});
+ game.faceoffUsed=[false,false];game.faceoffStarted=false;game.faceoffReady=false;game.faceoffSubmittedId=null;game.pendingAnswerId=null;game.aiCandidate=-1;game.aiHint="";
+ game.bank=0;game.strikes=0;game.strikeCounts=[0,0];game.revealed=[];game.buzz=null;game.buzzName="";game.buzzTeam=null;game.phase="faceoff";game.finished=false;game.turn=(game.startTeam+game.round)%2;game.multiplier=game.round===game.pool.length-1?3:game.round===game.pool.length-2?2:1;game.celebration=null;
  const qNow=currentQ();if(qNow?.key){let seen=[];try{seen=JSON.parse(localStorage.getItem("100prsyar.seen")||"[]")}catch(e){seen=[]}if(!seen.includes(qNow.key)){seen.push(qNow.key);localStorage.setItem("100prsyar.seen",JSON.stringify(seen))}}
  $("winner").textContent="";clockLeft=game.answerTime||40;clockKind="answer";updateClock();renderGame();broadcastState();startFaceoff();
 }
@@ -1089,6 +1155,7 @@ function renderGame(){
  const playerStrikes=$("playerStrikes");if(playerStrikes){const team=game.turn,used=game.strikeCounts?.[team]||0;playerStrikes.innerHTML=Array.from({length:3},(_,i)=>'<span class="'+(i<used?"on":"")+'">✖</span>').join("");playerStrikes.classList.toggle("hidden",!["playing","steal","faceoffAnswer","faceoffRetry"].includes(game.phase))}
  const faceoffJudgeOverlay=$("faceoffJudgeOverlay");if(faceoffJudgeOverlay){const show=game.phase==="faceoffJudgeChoice";faceoffJudgeOverlay.classList.toggle("show",show);faceoffJudgeOverlay.innerHTML=show?'<div class="faceoff-judge-card"><div class="faceoff-judge-title">⚔️ هەردوو یاریکەر هەڵەیان کرد</div><div class="faceoff-judge-sub">دادوەر بڕیار دەدات: هەمان پرسیار بەردەوام بێت یان پرسیار بگۆڕدرێت.</div>'+(host?'<button class="good" onclick="faceoffJudgeChoice(\'continue\')">بەردەوامبوون لە هەمان پرسیار</button><button class="danger" onclick="faceoffJudgeChoice(\'change\')">گۆڕینی پرسیار</button>':'<div class="faceoff-judge-sub">چاوەڕێی بڕیاری دادوەر بن...</div>')+'</div>':""}
  const playerTurnSpotlight=$("playerTurnSpotlight");if(playerTurnSpotlight){let turnPlayer=currentPlayer(game.turn),turnTeam=game.turn,turnLabel="نۆرەی یاریکەر";if(["faceoffAnswer","faceoffRetry","decision","playing","steal"].includes(game.phase)){turnTeam=game.buzzTeam??game.turn;turnPlayer=game.teamPlayers?.[turnTeam]?.find(p=>p.id===game.buzz)||currentPlayer(turnTeam);turnLabel=game.phase==="faceoffRetry"?"فەیس ئۆف • یاریکەری دووەم":game.phase==="steal"?"دەرفەتی دزی":game.phase==="decision"?"بڕیاری تیم":"نۆرەی وەڵامدان"}if(game.phase==="faceoff"){const pair=game.teamPlayers.map((arr,t)=>arr[(game.activeIndex[t]||0)%arr.length]);playerTurnSpotlight.innerHTML='<div class="player-turn-caption">فەیس ئۆف • یاریکەرانی نۆرە</div><div class="player-turn-names">'+pair.map(p=>esc(p?.emoji||"⭐")+" "+esc(p?.name||"")).join(" VS ")+'</div>'}else playerTurnSpotlight.innerHTML='<div class="player-turn-caption">'+turnLabel+'</div><div class="player-turn-names">'+esc(turnPlayer?.emoji||"⭐")+" "+esc(turnPlayer?.name||"—")+"</div><div class=\"player-turn-team\">"+esc(game.teamNames[turnTeam]||"")+"</div>";playerTurnSpotlight.classList.toggle("hidden",game.phase==="done")}
+ if(host){const controls=$("judgeBottomControls"),answerCard=$("judgeAnswerCard");if(controls&&answerCard&&answerCard.parentElement!==answerCard.parentElement?.parentElement)answerCard.after(controls)}else{const status=document.querySelector("#game>.status"),matchup=$("playerTurnSpotlight");if(status&&matchup&&matchup.parentElement!==status)status.appendChild(matchup)}
  const mine=me&&players.find(p=>p.id===me.id);
  const isFaceoffPlayer=!!(mine&&game.phase==="faceoff"&&game.teamPlayers?.[mine.team]?.[game.activeIndex[mine.team]]?.id===mine.id);
  const isTurnPlayer=false;
@@ -1194,7 +1261,7 @@ function revealBoardAnswer(i){
  reveal(i);
 }
 
-function scheduleAutoNextRound(){clearTimeout(autoNextTimer);clearInterval(autoNextInterval);autoNextTimer=null;autoNextInterval=null;if(!host||!game||game.phase!=="done"||game.finished)return;if($("gameMessage"))$("gameMessage").textContent="خول تەواو بوو؛ بۆ دەستپێکردنی پرسیاری داهاتوو، دادوەر دوگمەی «پرسیاری داهاتوو» دابگرێت."}
+function scheduleAutoNextRound(){clearTimeout(autoNextTimer);clearInterval(autoNextInterval);autoNextTimer=null;autoNextInterval=null;if(!host||!game||game.phase!=="done"||game.finished)return;autoNextTimer=setTimeout(()=>{if(host&&game&&game.phase==="done"&&!game.finished)nextRound()},7300)}
 function awardBank(){awardTo(game?game.turn:0)}
 function awardTo(team){if(!host||!game||game.phase==="done"||![0,1].includes(team))return;const legalSteal=game.phase==="steal"&&game.revealed.length>0;const legalRoundEnd=game.phase==="playing"&&game.revealed.length===currentQ().a.length;if(!legalSteal&&!legalRoundEnd)return;stopClock();checkpoint();const earned=game.bank;const previousScore=game.scores[team];game.scores[team]+=earned;game.scorePulse={team,at:Date.now(),from:previousScore,points:earned};game.bank=0;game.phase="done";const final=game.round>=game.pool.length-1;game.finished=final;triggerWinCelebration(team,earned,final);renderGame();broadcastState();if(final)renderFinalResult();scheduleAutoNextRound()}
 function endTurn(){return}
