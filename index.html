@@ -132,11 +132,9 @@ function onHostMessage(c,m){
    c.send({type:"hello",data:{id:returning.id,team:returning.team,players:publicPlayers()}});
    renderPlayers();broadcastLobby();if(game)broadcastState();return;
   }
-  const count=players.filter(x=>!x.host&&x.team===team).length;
-  if(false){c.send({type:"notice",data:""});return}
   const p={id:"p"+Math.random().toString(36).slice(2,9),name,emoji,team,conn:c,connected:true};players.push(p);renderPlayers();c.send({type:"hello",data:{id:p.id,team:p.team,players:publicPlayers()}});broadcastLobby();
  }
- if(m.type==="switchTeam"&&!game){const p=players.find(x=>x.conn===c&&!x.host);if(p){const team=Number(m.data?.team)===1?1:0,count=players.filter(x=>!x.host&&x.team===team&&x.id!==p.id).length;{p.team=team;renderPlayers();c.send({type:"teamChanged",data:{team:p.team,players:publicPlayers()}});broadcastLobby()}}}
+ if(m.type==="switchTeam"&&!game){const p=players.find(x=>x.conn===c&&!x.host);if(p){const team=Number(m.data?.team)===1?1:0;p.team=team;renderPlayers();c.send({type:"teamChanged",data:{team:p.team,players:publicPlayers()}});broadcastLobby()}}
  if(m.type==="buzz"&&game&&!game.buzz){
   const p=players.find(x=>x.id===m.data.id&&x.connected!==false);if(!p)return;
   if(["faceoff","faceoffRetry"].includes(game.phase)&&game.faceoffStarted&&game.faceoffReady&&(game.phase==="faceoff"||p.team===game.turn)&&game.teamPlayers[p.team]?.[game.activeIndex[p.team]]?.id===p.id){
@@ -162,13 +160,12 @@ function publicPlayers(){return players.map(p=>({id:p.id,name:p.name,emoji:p.emo
 
 function setPlayerTeam(id,team){
  if(!host||game)return;const p=players.find(x=>x.id===id&&!x.host);if(!p)return;
- const count=players.filter(x=>!x.host&&x.team===team).length;if(false){alert("ژمارەی یاریکەر سنووردار نییە.");renderPlayers();return}
  p.team=team;renderPlayers();broadcastLobby();
 }
 function renderPlayers(){
  const teamHtml=[0,1].map(t=>{
   const members=players.filter(p=>!p.host&&p.team===t);
-  const slots=Array.from({length:Math.max(6,members.length)},(_,i)=>{
+  const slots=Array.from({length:Math.max(2,members.length)},(_,i)=>{
    const p=members[i];
    if(!p)return '<div class="player-slot"><span>＋</span><span>شوێنی بەتاڵ</span></div>';
    const move=host?'<select aria-label="تیمی '+esc(p.name)+'" onchange="setPlayerTeam(\''+p.id+'\',Number(this.value))"><option value="0" '+(p.team===0?'selected':'')+'>١</option><option value="1" '+(p.team===1?'selected':'')+'>٢</option></select>':'';
