@@ -1,24 +1,43 @@
 # ١٠٠ کەس چییان وت؟ — 100 Kes Chiyan Wut
 
-A playable, mobile-friendly Sorani Kurdish family quiz game.
+A free Sorani Kurdish two-team party quiz inspired by popular-answer game shows. It uses original Kurdish wording, original branding, and its own question content.
 
-## Play locally
-Open `index.html` in a modern browser. No build tools or installation are required. Scores and custom questions are saved in the browser on that device.
+## Play
 
-## Publish as a website with GitHub Pages
-1. Open this repository on GitHub.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then press **Save**.
-5. After GitHub finishes publishing, the game will be available at:
-   https://hamaa313.github.io/100-kes-chiyan-wut/
+Open the GitHub Pages site after deployment:
 
-## Features
-- Sorani Kurdish right-to-left interface
-- Two teams, editable team names, score tracking and turn switching
-- Family-quiz question board with hidden/revealed answers and points
-- Three strikes, banked points, hint button and 30-second timer
-- Sound effects, custom question entry and local save
-- Responsive layout for phones, tablets and desktop
+https://hamaa313.github.io/100-kes-chiyan-wut/
 
-This is a browser game/PWA-ready starting point. Scores and custom questions are stored locally in the browser; they do not sync between devices.
+## Game flow
+
+1. The host creates a room and shares its invite link, WhatsApp invitation, or QR code.
+2. Players join on their own phones, choose a name, avatar, and team.
+3. One player from each team faces off at the buzzer.
+4. The winning player chooses Play or Pass from their own phone.
+5. Teammates answer in turn; the host privately sees the answer key and judges spoken answers.
+6. Three strikes give the opposing team one steal attempt for the whole round bank.
+7. The final rounds use ×2 and ×3 scoring; the end screen shows team scores and each team's top player.
+
+## Included
+
+- Sorani Kurdish, right-to-left interface.
+- 14 free categories and 140 curated questions in this build.
+- 6–10 round match setup, answer timers, buzzer sounds, strikes, steal, scoring and final results.
+- Player avatars, team switching in the lobby, invite code, share link, WhatsApp share and QR code.
+- No sign-up, subscriptions, premium locks or artificial player cap.
+- Same-device judge mode for offline play.
+- Separate-phone rooms use PeerJS/WebRTC signaling and currently require internet access.
+
+## Important limitations
+
+- Separate-phone offline play over a local Wi-Fi/hotspot network is not implemented yet; static GitHub Pages hosting does not provide a local LAN signaling server.
+- This project's point values are curated game values, not results from a real public survey.
+- The game is an independent implementation. It does not copy the other game's proprietary code, artwork, logo or question database.
+- Live multi-device testing is still required before calling this production-ready.
+
+## Publish with GitHub Pages
+
+1. Open repository Settings → Pages.
+2. Choose Deploy from a branch.
+3. Select `main` and `/(root)`.
+4. Save and wait for GitHub Pages to publish.
