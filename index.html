@@ -1622,7 +1622,7 @@ const BANK = [
     ]
   ]
 ];
-const QUESTION_QUALITY_REVISION="2027-01-02-party-bank-v3";try{if(localStorage.getItem("100prsyar.qualityRevision")!==QUESTION_QUALITY_REVISION){localStorage.removeItem("100prsyar.bank");localStorage.setItem("100prsyar.qualityRevision",QUESTION_QUALITY_REVISION)}}catch(e){}
+const QUESTION_QUALITY_REVISION="2027-01-02-party-bank-v4";try{if(localStorage.getItem("100prsyar.qualityRevision")!==QUESTION_QUALITY_REVISION){localStorage.removeItem("100prsyar.bank");localStorage.setItem("100prsyar.qualityRevision",QUESTION_QUALITY_REVISION)}}catch(e){}
 const CATS = BANK.map(x=>x[0]);
 let selected = new Set(CATS.map((_,i)=>i));
 let peer=null, conn=null, host=false, room="", players=[], me=null, game=null, lobbyTeamNames=["",""], clockId=null, clockLeft=20, clockKind="answer", faceoffAnimationTimer=null, autoNextTimer=null, autoNextInterval=null, undoStack=[], aiCandidateIndex=-1, aiCandidateScore=0,joinHandshakeTimer=null,peerLoadingPromise=null,joinAttemptActive=false;
