@@ -30,6 +30,7 @@ assert.notEqual(end, -1, "Question bank array not closed");
 const bank = new Function("return (" + html.slice(arrayStart, end) + ")")();
 assert.equal(bank.length, 12, "Expected 12 categories");
 assert.equal(bank.reduce((n, c) => n + c[1].length, 0), 120, "Expected 120 questions");
+assert.ok(bank.every(category => category[1].length === 10), "Each category must contain 10 questions");
 for (const category of bank) {
   assert.ok(category[1].length > 0, "Empty category");
   const seen = new Set();
@@ -49,7 +50,7 @@ for (const category of bank) {
 assert.equal(manifest.name, "١٠٠ کەس — یاری کوردی");
 assert.equal(manifest.lang, "ckb");
 assert.equal(manifest.dir, "rtl");
-assert.match(sw, /100kes-krd-v121/);
+assert.match(sw, /100kes-krd-v122/);
 assert.match(scripts[0], /already=players\.find/);
 assert.match(scripts[0], /safe\.pool=safe\.pool\.map/);
 assert.match(scripts[0], /p\.conn===c/);
