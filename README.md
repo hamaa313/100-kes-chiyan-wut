@@ -2,6 +2,10 @@
 
 A Sorani Kurdish two-team party quiz with original Kurdish wording, original branding, and its own curated question content.
 
+## Project brief
+
+See [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) for the durable product requirements, gameplay rules, design goals, and engineering acceptance checklist.
+
 ## Play
 
 Open the GitHub Pages site after deployment:
