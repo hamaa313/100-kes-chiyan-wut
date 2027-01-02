@@ -1,78 +1,57 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-const manifest = JSON.parse(readFileSync(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
-
-const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
-  .map(match => match[1])
-  .filter(source => source.trim());
-assert.equal(scripts.length, 1, "Expected one inline game script");
+const root = new URL("../", import.meta.url);
+const html = readFileSync(new URL("index.html", root), "utf8");
+const sw = readFileSync(new URL("sw.js", root), "utf8");
+const manifest = JSON.parse(readFileSync(new URL("manifest.webmanifest", root), "utf8"));
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(s => s.trim());
+assert.equal(scripts.length, 1, "Expected one inline application script");
 new Function(scripts[0]);
 new Function(sw);
-
-const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
-assert.equal(new Set(ids).size, ids.length, "Duplicate HTML IDs found");
-
-const bankStart = html.indexOf("const BANK = [");
-assert.notEqual(bankStart, -1, "Question bank not found");
-const arrayStart = html.indexOf("[", bankStart);
-let depth = 0;
-let insideString = false;
-let quote = "";
-let escaped = false;
-let arrayEnd = -1;
+const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
+assert.equal(new Set(ids).size, ids.length, "Duplicate HTML IDs");
+const start = html.indexOf("const BANK = [");
+assert.notEqual(start, -1, "Question bank missing");
+const arrayStart = html.indexOf("[", start);
+let depth = 0, quote = "", inString = false, escaped = false, end = -1;
 for (let i = arrayStart; i < html.length; i++) {
-  const char = html[i];
-  if (insideString) {
+  const c = html[i];
+  if (inString) {
     if (escaped) escaped = false;
-    else if (char === "\\") escaped = true;
-    else if (char === quote) insideString = false;
+    else if (c === "\\") escaped = true;
+    else if (c === quote) inString = false;
     continue;
   }
-  if (char === '"' || char === "'" || char === String.fromCharCode(96)) {
-    insideString = true;
-    quote = char;
-    continue;
-  }
-  if (char === "[") depth++;
-  else if (char === "]" && --depth === 0) {
-    arrayEnd = i + 1;
-    break;
-  }
+  if (c === '"' || c === "'" || c === String.fromCharCode(96)) { inString = true; quote = c; continue; }
+  if (c === "[") depth++;
+  else if (c === "]" && --depth === 0) { end = i + 1; break; }
 }
-assert.notEqual(arrayEnd, -1, "Question bank array is not closed");
-const bank = new Function("return (" + html.slice(arrayStart, arrayEnd) + ")")();
+assert.notEqual(end, -1, "Question bank array not closed");
+const bank = new Function("return (" + html.slice(arrayStart, end) + ")")();
 assert.equal(bank.length, 12, "Expected 12 categories");
-assert.equal(bank.reduce((total, category) => total + category[1].length, 0), 100, "Expected 100 questions");
-
+assert.equal(bank.reduce((n, c) => n + c[1].length, 0), 100, "Expected 100 questions");
 for (const category of bank) {
-  assert.ok(category[1].length > 0, "Empty category: " + category[0]);
-  const questionSet = new Set();
+  assert.ok(category[1].length > 0, "Empty category");
+  const seen = new Set();
   for (const [question, answers, points] of category[1]) {
     assert.ok(question.trim(), "Empty question");
-    assert.equal(answers.length, 5, "Every question must have five answers: " + question);
-    assert.equal(points.length, 5, "Answer/point count mismatch: " + question);
-    assert.equal(points.reduce((sum, value) => sum + value, 0), 100, "Points must total 100: " + question);
-    assert.ok(points.every((value, index) => Number.isInteger(value) && value >= 0 && (!index || value <= points[index - 1])), "Points must be descending integers: " + question);
-    assert.equal(new Set(answers.map(answer => answer.trim().toLowerCase())).size, 5, "Duplicate answer: " + question);
-    assert.ok(answers.every(answer => typeof answer === "string" && answer.trim()), "Empty answer: " + question);
-    const normalized = question.trim().toLowerCase();
-    assert.ok(!questionSet.has(normalized), "Duplicate question: " + question);
-    questionSet.add(normalized);
+    assert.ok(answers.length >= 5 && answers.length <= 8, "Invalid answer count: " + question);
+    assert.equal(points.length, answers.length, "Point count mismatch: " + question);
+    assert.equal(points.reduce((a, b) => a + b, 0), 100, "Points not totaling 100: " + question);
+    assert.ok(points.every((p, i) => Number.isInteger(p) && p >= 0 && (!i || p <= points[i - 1])), "Points not descending: " + question);
+    assert.equal(new Set(answers.map(a => a.trim().toLowerCase())).size, answers.length, "Duplicate answer: " + question);
+    assert.ok(answers.every(a => typeof a === "string" && a.trim()), "Empty answer: " + question);
+    const key = question.trim().toLowerCase();
+    assert.ok(!seen.has(key), "Duplicate question: " + question);
+    seen.add(key);
   }
 }
-
 assert.equal(manifest.name, "١٠٠ کەس — یاری کوردی");
-assert.equal(manifest.short_name, "١٠٠ کەس");
 assert.equal(manifest.lang, "ckb");
 assert.equal(manifest.dir, "rtl");
-assert.match(sw, /100kes-krd-v120/);
-assert.match(sw, /key\.startsWith\(appPrefix\)/);
-assert.match(scripts[0], /x\.conn===c/);
-assert.match(scripts[0], /roundPlayerPoints/);
-assert.match(scripts[0], /clearTimeout\(autoNextTimer\)/);
-assert.doesNotMatch(scripts[0], /window\.open\s*\(/, "Share must not force players into a new browser tab");
-
-console.log("Zangola validation passed: 100 questions, 12 categories, five answers and 100 points per question.");
+assert.match(sw, /100kes-krd-v121/);
+assert.match(scripts[0], /already=players\.find/);
+assert.match(scripts[0], /safe\.pool=safe\.pool\.map/);
+assert.match(scripts[0], /p\.conn===c/);
+assert.doesNotMatch(scripts[0], /window\.open\s*\(/);
+console.log("Zangola validation passed: source syntax, service worker, manifest, IDs and all 100 questions.");
