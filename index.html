@@ -686,6 +686,9 @@ body.host-view #game>#hostPanel .judge-timer{min-height:66px!important}
 .host-view #randomQuestionButton{width:100%!important;min-height:48px!important;padding:10px 14px!important;border:1px solid #8fdbef!important;border-radius:12px!important;background:linear-gradient(135deg,#245d83,#263c70)!important;color:#fff!important;font-size:15px!important;font-weight:950!important}
 .host-view #randomQuestionButton:disabled{opacity:.45!important}
 @media(max-width:600px){.judge-scoreboard{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr)!important;gap:5px!important}.judge-scoreboard .team{padding:8px 4px!important}.round-center{padding:6px 2px}.round-center b{font-size:20px}.judge-scoreboard .team-strikes{gap:5px!important}}
+/* v93: keep one judge timer only; remove the duplicate timer in the lower judge panel. */
+body.host-view #hostPanel .judge-timer{display:none!important}
+
 </style>
 
 <style id="judge-clean-minimal-v70">
