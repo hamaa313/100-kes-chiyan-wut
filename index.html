@@ -1117,12 +1117,26 @@ async function joinRoom(){
 function handlePlayerDisconnect(p){
  if(!host||!game||room==="LOCAL"||!p)return;
  const team=p.team;if(team!==0&&team!==1)return;
- const roster=game.teamPlayers?.[team]||[],idx=roster.findIndex(x=>x.id===p.id);if(idx<0||game.activeIndex[team]!==idx||game.buzz===p.id)return;
- const connected=roster.some(x=>x.id!==p.id&&players.some(y=>y.id===x.id&&y.connected!==false&&y.conn?.open));
- if(!connected){game.aiHint="یاریکەری نۆرەکە پەیوەندی پچڕاوە؛ چاوەڕێی گەڕانەوەی بکەن.";return}
- for(let step=1;step<=roster.length;step++){const next=(idx+step)%roster.length,entry=roster[next];if(players.some(y=>y.id===entry.id&&y.connected!==false&&y.conn?.open)){game.activeIndex[team]=next;break}}
- if(game.phase==="faceoff"){game.faceoffStarted=false;game.faceoffReady=false;game.faceoffUsed=[false,false];startFaceoff()}else if(game.phase==="faceoffRetry"){game.aiHint="یاریکەری داهاتووی تیم ئامادەیە بۆ هەوڵدان.";renderGame();broadcastState()}
- else{game.aiHint="یاریکەری پەیوەندی پچڕاو نۆرەکەی درا بە یاریکەری داهاتووی تیم.";renderGame()}
+ const roster=game.teamPlayers?.[team]||[],idx=roster.findIndex(x=>x.id===p.id);if(idx<0||game.activeIndex[team]!==idx)return;
+ if(game.buzz===p.id){
+  stopClock();clearTimeout(disconnectTimers.get(p.id));
+  const timer=setTimeout(()=>{
+   disconnectTimers.delete(p.id);const still=players.find(x=>x.id===p.id);
+   if(!host||!game||!still||still.connected!==false||still.conn||game.buzz!==p.id)return;
+   let nextIndex=-1;
+   for(let step=1;step<=roster.length;step++){const candidate=(idx+step)%roster.length,entry=roster[candidate];if(players.some(y=>y.id===entry.id&&y.connected!==false&&y.conn?.open)){nextIndex=candidate;break}}
+   if(nextIndex<0){game.aiHint="یاریکەری نۆرەکە پەیوەندی پچڕاوە؛ چاوەڕێی گەڕانەوەی بکەن.";renderGame();broadcastState();return}
+   const next=roster[nextIndex];game.activeIndex[team]=nextIndex;game.buzz=next.id;game.buzzName=next.name;game.buzzTeam=team;game.turn=team;game.pendingAnswerId=null;game.answerPaused=false;game.answerPressedBy=null;game.aiHint="یاریکەرێک پەیوەندی پچڕا؛ نۆرەکە درا بە یاریکەری داهاتوو.";renderGame();broadcastState();
+   if(game.phase==="decision")startDecisionClock(true);else if(["faceoffAnswer","faceoffRetry"].includes(game.phase))startFaceoffClock(true);else if(["playing","steal"].includes(game.phase))startClock(true);
+  },10000);
+  disconnectTimers.set(p.id,timer);game.aiHint="یاریکەری نۆرەکە پەیوەندی پچڕاوە؛ ١٠ چرکە چاوەڕێی گەڕانەوەی دەکرێت.";renderGame();broadcastState();return;
+ }
+ let nextIndex=-1;
+ for(let step=1;step<=roster.length;step++){const candidate=(idx+step)%roster.length,entry=roster[candidate];if(players.some(y=>y.id===entry.id&&y.connected!==false&&y.conn?.open)){nextIndex=candidate;break}}
+ if(nextIndex<0){game.aiHint="یاریکەری نۆرەکە پەیوەندی پچڕاوە؛ چاوەڕێی گەڕانەوەی بکەن.";renderGame();broadcastState();return}
+ game.activeIndex[team]=nextIndex;
+ if(game.phase==="faceoff"){game.faceoffStarted=false;game.faceoffReady=false;game.faceoffUsed=[false,false];startFaceoff()}
+ else{game.aiHint="یاریکەری پەیوەندی پچڕاو نۆرەکەی درا بە یاریکەری داهاتووی تیم.";renderGame();broadcastState()}
 }
 function onHostMessage(c,m){
  if(!m||!m.type)return;
@@ -1132,9 +1146,9 @@ function onHostMessage(c,m){
   const reconnectToken=String(m.data.token||"").slice(0,80);const returning=players.find(x=>!x.host&&!x.connected&&!x.conn&&((reconnectToken&&x.reconnectToken===reconnectToken)||(!reconnectToken&&x.name===name&&x.team===team)));
   if(game&&!returning){c.send({type:"notice",data:"یاری دەستی پێکردووە؛ تەنها یاریکەری پێشتر بوو دەتوانێت دووبارە پەیوەست ببێت."});return}
     if(returning){
-   returning.conn=c;returning.connected=true;returning.emoji=emoji;
+   clearTimeout(disconnectTimers.get(returning.id));disconnectTimers.delete(returning.id);returning.conn=c;returning.connected=true;returning.emoji=emoji;
    c.send({type:"hello",data:{id:returning.id,team:returning.team,players:publicPlayers()}});
-   renderPlayers();broadcastLobby();if(game)broadcastState();return;
+   renderPlayers();broadcastLobby();if(game){broadcastState();if(game.buzz===returning.id){if(game.phase==="decision")startDecisionClock(true);else if(["faceoffAnswer","faceoffRetry"].includes(game.phase))startFaceoffClock(true);else if(["playing","steal"].includes(game.phase))startClock(true)}}return;
   }
   if(players.filter(p=>!p.host&&p.team===team).length>=5){const other=1-team;if(players.filter(p=>!p.host&&p.team===other).length<5)team=other;else{c.send({type:"notice",data:"هەر دوو تیمەکە پڕن؛ هەر تیمێک تەنها ٥ یاریکەری هەیە."});return}}
   const p={id:"p"+Math.random().toString(36).slice(2,9),name,emoji,team,conn:c,connected:true,reconnectToken};players.push(p);renderPlayers();c.send({type:"hello",data:{id:p.id,team:p.team,players:publicPlayers()}});broadcastLobby();
