@@ -26,7 +26,7 @@ https://hamaa313.github.io/100-kes-chiyan-wut/
 - Up to 10 players online (5 per team), four-digit room codes, team switching before the game starts, native share/copy and optional QR invite.
 - No sign-up, subscriptions or premium locks. Each team is limited to five players.
 - Same-device judge mode for offline play.
-- Separate-phone rooms use PeerJS for signaling and WebRTC data channels for direct host/player gameplay updates. Internet is required for online rooms; same-device judge mode works offline. A dedicated custom game server has not been provisioned.
+- Separate-phone rooms use PeerJS for signaling and WebRTC data channels for direct host/player gameplay updates. Internet is required for online rooms; same-device judge mode works offline. The signaling endpoint can be overridden with `window.ZANGOLA_PEER_OPTIONS` before the game script (default: PeerJS Cloud). A dedicated authoritative game server has not been provisioned.
 
 ## Important limitations
 
