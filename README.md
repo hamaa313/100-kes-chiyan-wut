@@ -21,7 +21,7 @@ https://hamaa313.github.io/100-kes-chiyan-wut/
 ## Included
 
 - Sorani Kurdish, right-to-left interface.
-- 12 curated Sorani Kurdish categories and 100 questions; each board question has exactly five answer slots, with point values totaling 100.
+- 12 curated Sorani Kurdish categories and 120 easy family-survey questions. Each question has 5–8 distinct answers; every question's answer points total 100.
 - Five rounds by default (judge-configurable from 1 to 20), face-off and answer timers, buzzer sounds, three strikes, one steal, ×2/×3 final-round scoring, and final results.
 - Up to 10 players online (5 per team), four-digit room codes, team switching before the game starts, native share/copy and optional QR invite.
 - No sign-up, subscriptions or premium locks. Each team is limited to five players.
@@ -31,7 +31,7 @@ https://hamaa313.github.io/100-kes-chiyan-wut/
 ## Important limitations
 
 - Separate-phone offline play over a local Wi-Fi/hotspot network is not implemented yet; static GitHub Pages hosting does not provide a local LAN signaling server.
-- This project's point values are curated game values, not results from a real public survey.
+- This project's point values are curated game values, not results from a real public survey. Answer counts vary from 5 to 8; the judge/player board renders every answer dynamically.
 - The game is an independent implementation. It does not copy the other game's proprietary code, artwork, logo or question database.
 - Live multi-device testing is still required before calling this production-ready. GitHub Actions runs source, manifest, service-worker, duplicate-ID and question-bank checks on pushes and pull requests.
 
@@ -43,7 +43,7 @@ https://hamaa313.github.io/100-kes-chiyan-wut/
 4. Save and wait for GitHub Pages to publish.
 
 
-## v121 performance notes
+## v122 question-bank and performance notes
 - The game remains peer-to-peer: PeerJS handles room signaling, while gameplay data travels directly between the host and players over WebRTC. The public PeerJS service is not a dedicated authoritative game server.
 - Player snapshots omit unused answer arrays for all non-current rounds, reducing repeated data sent to connected players.
 - Duplicate join messages from an already connected peer no longer create duplicate player slots; malformed message payloads are guarded and host notices are shown to players.
