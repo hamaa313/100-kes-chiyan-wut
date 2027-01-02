@@ -70,3 +70,15 @@ test("judge has one visible main timer and strike counter beside it", () => {
   assert.match(html, /id="clock"/);
   assert.match(html, /body\.host-view #hostPanel \.judge-timer\{display:none!important\}/);
 });
+
+test("saved question edits are restored safely on reload", () => {
+  assert.match(html, /function isValidSavedQuestionBank\(data\)/);
+  assert.match(html, /localStorage\.getItem\("100prsyar\.bank"\)/);
+  assert.match(html, /parsedBank\.forEach\(\(category,index\)=>\{BANK\[index\]\[1\]=category\[1\]\}\)/);
+  assert.match(html, /100prsyar\.bank\.invalidBackup/);
+});
+
+test("question editor rejects duplicate prompts across categories", () => {
+  assert.match(html, /BANK\.some\(\(category,c\)=>category\[1\]\.some\(\(question,i\)=>/);
+  assert.match(html, /ئەم پرسیارە پێشتر لە بەشێکدا هەیە/);
+});
