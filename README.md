@@ -41,3 +41,11 @@ https://hamaa313.github.io/100-kes-chiyan-wut/
 2. Choose Deploy from a branch.
 3. Select `main` and `/(root)`.
 4. Save and wait for GitHub Pages to publish.
+
+
+## v121 performance notes
+- The game remains peer-to-peer: PeerJS handles room signaling, while gameplay data travels directly between the host and players over WebRTC. The public PeerJS service is not a dedicated authoritative game server.
+- Player snapshots omit unused answer arrays for all non-current rounds, reducing repeated data sent to connected players.
+- Duplicate join messages from an already connected peer no longer create duplicate player slots; malformed message payloads are guarded and host notices are shown to players.
+- The service worker aborts a stalled navigation request after 3.5 seconds and falls back to the cached app shell. Cache cleanup remains limited to this app's own cache namespace.
+- Real browser and two-device testing remains necessary for network, TURN relay, reconnect, and mobile PWA behavior.
