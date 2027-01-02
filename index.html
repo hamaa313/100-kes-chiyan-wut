@@ -1518,6 +1518,14 @@ header h1,.score,.timer{color:var(--gold)}
 .home-join{background:linear-gradient(145deg,#7654ce,#3b2b8d)!important;border-color:#b5a0ff!important}
 .home-judge{background:linear-gradient(145deg,#ffe477,#d99a24)!important}
 .home-action:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fff0a6;outline-offset:3px}
+@keyframes zangolaIconFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes zangolaAnswerReveal{0%{opacity:.35;transform:translateY(7px) scale(.97);filter:brightness(1.6)}100%{opacity:1;transform:translateY(0) scale(1);filter:brightness(1)}}
+@keyframes zangolaCardEnter{0%{opacity:0;transform:translateY(9px)}100%{opacity:1;transform:translateY(0)}}
+.intro-mark img{animation:zangolaIconFloat 3.2s ease-in-out infinite}
+.answer.revealed{animation:zangolaAnswerReveal .36s cubic-bezier(.2,.8,.2,1) both}
+.home-action{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.home-action:active{transform:translateY(2px) scale(.985)}
+@media(hover:hover){.home-action:hover{transform:translateY(-2px)}}
 @media(hover:hover){.card{transition:border-color .2s ease,box-shadow .2s ease}.home-action:hover{filter:brightness(1.08) saturate(1.08)}}
 @media(max-width:600px){body{background-attachment:scroll}.card{backdrop-filter:none}.wrap{padding-inline:10px}.intro-mark{width:82px;height:82px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
