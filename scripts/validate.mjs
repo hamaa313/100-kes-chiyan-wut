@@ -29,7 +29,7 @@ for (let i = arrayStart; i < html.length; i++) {
 assert.notEqual(end, -1, "Question bank array not closed");
 const bank = new Function("return (" + html.slice(arrayStart, end) + ")")();
 assert.equal(bank.length, 12, "Expected 12 categories");
-assert.equal(bank.reduce((n, c) => n + c[1].length, 0), 100, "Expected 100 questions");
+assert.equal(bank.reduce((n, c) => n + c[1].length, 0), 120, "Expected 120 questions");
 for (const category of bank) {
   assert.ok(category[1].length > 0, "Empty category");
   const seen = new Set();
@@ -54,4 +54,7 @@ assert.match(scripts[0], /already=players\.find/);
 assert.match(scripts[0], /safe\.pool=safe\.pool\.map/);
 assert.match(scripts[0], /p\.conn===c/);
 assert.doesNotMatch(scripts[0], /window\.open\s*\(/);
-console.log("Zangola validation passed: source syntax, service worker, manifest, IDs and all 100 questions.");
+assert.match(scripts[0], /answers\.length<5\|\|answers\.length>8/);
+assert.match(scripts[0], /q\.a\.map\(\(a,i\)/);
+assert.doesNotMatch(scripts[0], /a\.slice\(0,5\)/, "Question sanitizer must not truncate answers");
+console.log("Zangola validation passed: source syntax, service worker, manifest, IDs and all 120 questions with 5–8 answers.");
