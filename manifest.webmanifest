@@ -1,13 +1,13 @@
 {
-  "name":"100prsyar - یاریی پرسیار",
-  "short_name":"100prsyar",
-  "description":"یاریی پرسیار و وەڵامی کوردی",
-  "lang":"ckb",
-  "dir":"rtl",
-  "start_url":"./",
-  "scope":"./",
-  "display":"standalone",
-  "background_color":"#0c0522",
-  "theme_color":"#0c0522",
-  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "name": "١٠٠ کەس — یاری کوردی",
+  "short_name": "١٠٠ کەس",
+  "lang": "ckb",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0c0522",
+  "theme_color": "#0c0522",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
 }
