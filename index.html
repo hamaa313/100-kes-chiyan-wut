@@ -945,7 +945,51 @@ body.host-view #game>.board #hostControls{display:none!important}
 body.host-view #hostPanel{display:none!important}
 body.host-view #judgeAnswerCard{display:block!important}
 body.host-view #game>.status #statusStrikes{display:flex!important;order:2!important;align-items:center!important;gap:6px!important}
-</style></head><body>
+</style><style id="zangola-premium-theme-v121">
+:root{--bg:#0c0522;--panel:#1b1040;--panel2:#2b1a5a;--gold:#f4d03f;--cyan:#8cecff;--red:#ff5b78;--green:#43d6a0;--muted:#c4b7e8}
+html{background:#0c0522;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -18%,#55328c 0,#2b1858 34%,#130a30 68%,#0c0522 100%);background-attachment:scroll;color:#fff}
+h1,.score,.timer{color:var(--gold)}
+.card{background:linear-gradient(145deg,#27164fee,#160d35f5);border:1px solid #795bb5;box-shadow:0 18px 48px #05001488,0 0 0 1px #ffffff08 inset}
+.status{background:#160d35;border-color:#644a9b;color:#e9e0ff}
+.scoreboard{background:linear-gradient(145deg,#211344,#140b2e);border-color:#6d50a6}
+.team{background:linear-gradient(145deg,#30205f,#1b123f);border-color:#624b99}
+.team.active{border-color:var(--gold);box-shadow:0 0 22px #f4d03f3d}
+.category{background:linear-gradient(145deg,#3c2873,#201449);border-color:#765cb2;color:#fff}
+.category.selected{outline:2px solid var(--gold);background:linear-gradient(145deg,#5a438d,#35215f);box-shadow:0 0 18px #f4d03f30}
+.board,.question{background:linear-gradient(145deg,#30205f,#1a103c);border-color:#8b6ac3;box-shadow:0 14px 36px #07021a88}
+.answer{background:linear-gradient(145deg,#38266d,#211548);border-color:#7459aa;color:#fff}
+.answer.concealed{background:#1a1238;border-color:#594583}
+.answer.revealed{background:linear-gradient(145deg,#17634f,#104537);border-color:#55dfb2}
+.points{color:var(--cyan)}
+.strikes .on{background:var(--red);box-shadow:0 0 14px #ff5b7866}
+.timer{background:linear-gradient(145deg,#3b286c,#211548);border-color:#9272cb}
+button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:active{transform:translateY(1px) scale(.985)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fff0a6;outline-offset:3px}
+button.secondary{background:linear-gradient(145deg,#59418f,#30205d);border-color:#8d70c2;color:#fff}
+button.good{background:linear-gradient(145deg,#55e3b3,#20a77c);color:#071d17}
+button.danger{background:linear-gradient(145deg,#ff8097,#df385e);color:#290714}
+.lobby-team,.player-slot{background:#191039;border-color:#5d478e}
+.player-slot.joined{background:#153c3a;border-color:#48c9a0}
+.intro-mark{background:transparent;box-shadow:none;overflow:visible}
+.intro-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:24px;filter:drop-shadow(0 0 24px #f4d03f55)}
+#introSplash{background:radial-gradient(circle at center,#39226d 0,#1a103f 52%,#08031b 100%)}
+.intro-title{color:#ffe36e;text-shadow:0 5px 28px #f4d03f55}
+.faceoff-card{border-color:#9a78d1;box-shadow:0 0 28px #9b72e933}
+.decision-overlay{background:#08031bdc;backdrop-filter:blur(8px)}
+.decision-choice{box-shadow:0 14px 32px #05001488}
+.winner.celebrate{filter:drop-shadow(0 0 20px #f4d03f55)}
+@keyframes zangola-pop{0%{transform:translateY(8px) scale(.97);opacity:.55}70%{transform:translateY(-2px) scale(1.015);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes zangola-glow{0%,100%{box-shadow:0 0 0 #f4d03f00}50%{box-shadow:0 0 24px #f4d03f35}}
+.answer.revealed{animation:zangola-pop .28s ease-out}
+.faceoff-card{animation:zangola-pop .38s ease-out}
+.category.selected{animation:zangola-glow 2.6s ease-in-out infinite}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(1.09);box-shadow:0 7px 18px #05001455}.card{transition:border-color .2s ease,box-shadow .2s ease}}
+@media(max-width:600px){body{background-attachment:scroll}.wrap{padding-inline:10px}.card{padding:14px;margin:9px 0}.intro-mark{width:82px;height:82px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
 <div id="introSplash" role="dialog" aria-label="بەخێربێیت بۆ یاریی ١٠٠ کەس"><div class="intro-inner"><div class="intro-mark"><img src="./icon.svg" alt="١٠٠ کەس"></div><div class="intro-title">١٠٠ کەس</div><div class="intro-sub">یارییەکە دەست پێدەکات...</div><div class="intro-credit">CREATED BY</div><div class="intro-creators" aria-label="Created by Arinia and Hama313"><span>ARINIA</span><b>&amp;</b><span>HAMA313</span></div><div id="introProgress"></div><button class="intro-skip" onclick="skipIntro()">بازدان</button></div></div>
 
 <div id="decisionOverlay" class="decision-overlay" aria-live="assertive"><div class="decision-heading">تیمی براوە، بڕیاری خۆت هەڵبژێرە</div><div class="decision-choices"><button id="decisionPlay" class="decision-choice decision-play"><span class="decision-icon" aria-hidden="true">🏆⚡</span><span class="decision-word">PLAY</span><span class="decision-kurdish">▶ یاری بکەین</span></button><button id="decisionPass" class="decision-choice decision-pass"><span class="decision-icon" aria-hidden="true">🛡️🚀</span><span class="decision-word">PASS</span><span class="decision-kurdish">↪ پاس بدەین</span></button></div><div id="decisionWaiting" class="decision-waiting"></div></div><div id="wrongFlash" class="wrong-flash" aria-live="assertive"><div class="wrong-flash-mark">✖</div><div class="wrong-flash-label">هەڵە! WRONG ANSWER</div></div><div id="stealIntro" class="steal-intro"><div class="steal-card"><div class="steal-icon">⚡</div><div class="steal-title">کاتی دزیی خاڵەکانە!</div><div id="stealTeamName" class="steal-team"></div><div class="steal-sub">یەک وەڵام بدەن بۆ وەرگرتنی هەموو خاڵەکان</div></div></div>
@@ -1266,8 +1310,10 @@ function handlePlayerDisconnect(p){
 }
 function onHostMessage(c,m){
  if(!m||!m.type)return;
+ m.data=m.data||{};
  if(m.type==="teamName"&&!game){const p=players.find(x=>x.conn===c&&!x.host);if(p){lobbyTeamNames[p.team]=String(m.data?.name||"").trim().slice(0,24);renderPlayers();broadcastLobby()}return}
  if(m.type==="join"){
+  const already=players.find(x=>x.conn===c&&!x.host);if(already){try{c.send({type:"hello",data:{id:already.id,team:already.team,players:publicPlayers()}})}catch(e){}if(game)broadcastState();return}
   const name=String(m.data.name||"یاریکەر").trim().slice(0,24),emoji=String(m.data.emoji||"🐼").slice(0,8),requestedTeam=Number(m.data.team);let team=requestedTeam===1?1:requestedTeam===0?0:(players.filter(p=>!p.host&&p.team===0).length<=players.filter(p=>!p.host&&p.team===1).length?0:1);
   const reconnectToken=String(m.data.token||"").slice(0,80);const returning=players.find(x=>!x.host&&!x.connected&&!x.conn&&((reconnectToken&&x.reconnectToken===reconnectToken)||(!reconnectToken&&x.name===name&&x.team===team)));
   if(game&&!returning){c.send({type:"notice",data:"یاری دەستی پێکردووە؛ تەنها یاریکەری پێشتر بوو دەتوانێت دووبارە پەیوەست ببێت."});return}
@@ -1288,6 +1334,8 @@ function onHostMessage(c,m){
 function updateMyTeamOptions(){const mine=players.find(p=>p.id===me?.id);if(!mine)return;const label=$("myTeamLabel"),button=$("teamSwitchButton"),target=1-mine.team,full=players.filter(p=>!p.host&&p.team===target).length>=5;if(label)label.textContent="تیمی ئێستا: "+(mine.team===1?"تیمی دووەم":"تیمی یەکەم");if(button){button.textContent="⇄ گۆڕین بۆ "+(mine.team===1?"تیمی یەکەم":"تیمی دووەم");button.disabled=full;button.title=full?"ئەم تیمە پڕە":""}}
 function changeMyTeam(){if(!me?.id||!conn?.open||game){$("myTurnText").textContent="گۆڕینی تیم تەنها پێش دەستپێکردنی یارییەکە دەکرێت.";return}const mine=players.find(p=>p.id===me.id);if(!mine)return;const team=mine.team===1?0:1;conn.send({type:"switchTeam",data:{team}});$("myTurnText").textContent="داوای گۆڕینی تیم نێردرا..."}
 function onPlayerMessage(m){
+ if(!m||!m.type)return;
+ if(m.type==="notice"){$("myTurnText").textContent=String(m.data||"");return}
  if(m.type==="lobby"){players=m.data.players||[];if(Array.isArray(m.data.teamNames))lobbyTeamNames=m.data.teamNames;renderPlayers();const mine=players.find(p=>p.id===me?.id);if(mine){$("playerIdentity").textContent=(me.emoji||"⭐")+" "+me.name+" • "+(mine.team===0?"تیمی یەکەم":"تیمی دووەم");updateMyTeamOptions();if(!game)$("teamChangeBox").classList.remove("hidden")}return}
  if(m.type==="teamChanged"){players=m.data.players||players;const mine=players.find(p=>p.id===me?.id);if(mine)$("playerIdentity").textContent=(me.emoji||"⭐")+" "+me.name+" • "+(mine.team===0?"تیمی یەکەم":"تیمی دووەم");renderPlayers();updateMyTeamOptions();$("myTurnText").textContent="تیمت گۆڕدرا.";return}
  if(m.type==="timer"){clockLeft=Math.max(0,Number(m.data.left)||0);clockKind=m.data.kind||"answer";updateClock()}
@@ -1524,7 +1572,7 @@ function finish(){stopClock();game.phase="done";game.finished=true;game.correctP
 function broadcastLobby(){if(!host||game||!peer)return;const data={players:publicPlayers(),teamNames:lobbyTeamNames};Object.values(peer.connections||{}).flat().forEach(c=>{if(c.open){try{c.send({type:"lobby",data})}catch(e){}}})}
 function broadcastState(){
  if(!host||!game)return;const syncGame={...game};delete syncGame.availablePool;const safe=JSON.parse(JSON.stringify(syncGame));
- safe.pool.forEach((q,qi)=>{if(qi!==game.round){q.q="";q.a.forEach(a=>{a.text="";a.points=null})}else{q.a.forEach((a,ai)=>{if(!game.revealed.includes(ai)){a.text="";a.points=null}})}});safe.aiHint="";safe.aiCandidate=-1;
+ safe.pool=safe.pool.map((q,qi)=>{if(qi!==game.round)return{q:"",key:"",a:[]};q.a.forEach((a,ai)=>{if(!game.revealed.includes(ai)){a.text="";a.points=null}});return q});safe.aiHint="";safe.aiCandidate=-1;
  const data={game:safe,players:publicPlayers(),names:game.teamNames||[$("teamName0").value,$("teamName1").value],clock:{left:clockLeft,kind:clockKind}};
  if(peer)Object.values(peer.connections||{}).flat().forEach(c=>{if(c.open){try{c.send({type:"state",data})}catch(e){}}});
 }
