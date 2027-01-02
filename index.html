@@ -1450,9 +1450,12 @@ body.player-lobby-wait #game>#playerPanel>#playerAction,
 body.player-lobby-wait #game>#playerPanel>#playerTurnStatus{display:none!important}
 body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster{display:block!important;margin:0!important}
 body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster>.small{display:none!important}
-body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .lobby-teams{display:block!important}
-body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .lobby-team{display:none!important}
-body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .lobby-team:has(.lobby-team-name-input){display:block!important}
+body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .lobby-teams{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .lobby-team{display:block!important;min-width:0!important}
+body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .lobby-team h4{display:block!important}
+body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .player-slots{display:grid!important;grid-template-columns:1fr!important;gap:6px!important}
+body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .player-slot{display:flex!important;min-height:44px!important}
+@media(max-width:520px){body.player-lobby-wait #game>#playerPanel>#gameLobbyRoster .lobby-teams{grid-template-columns:1fr!important}}
 body.player-lobby-wait #game>#playerPanel .lobby-team-name-label{display:block;text-align:center;font-weight:900;margin-bottom:8px}
 body.player-lobby-wait #game>#playerPanel .lobby-team-name-input{display:block;width:100%;margin:0 auto 10px;text-align:center;font-size:19px;font-weight:900;border:2px solid #ffe15b;border-radius:12px;padding:12px}
 @media(max-width:600px){.judge-status-strikes{font-size:18px;padding:2px 5px}}
