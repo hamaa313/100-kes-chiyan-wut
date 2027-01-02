@@ -1,4 +1,4 @@
-const CACHE = "100kes-krd-v119";
+const CACHE = "100kes-krd-v120";
 const BASE = self.registration.scope;
 const INDEX = new URL("./index.html", BASE).href;
 const ROOT = new URL("./", BASE).href;
@@ -27,7 +27,8 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)));
+    const appPrefix = "100kes-krd-";
+    await Promise.all(keys.filter(key => key.startsWith(appPrefix) && key !== CACHE).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -50,14 +51,16 @@ self.addEventListener("fetch", event => {
 
     if (request.mode === "navigate") {
       try {
-        const network = await fetch(request);
-        if (network.ok) {
-          await cache.put(INDEX, network.clone());
-          return network;
+        const networkPromise = fetch(request).then(async response => {
+          if (response.ok) await cache.put(INDEX, response.clone());
+          return response;
+        });
+        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Navigation timeout")), 3500));
+        try {
+          return await Promise.race([networkPromise, timeoutPromise]);
+        } catch (timeoutOrNetworkError) {
+          return (await cache.match(INDEX)) || (await cache.match(ROOT)) || Response.error();
         }
-        return (await cache.match(INDEX))
-          || (await cache.match(ROOT))
-          || network;
       } catch (err) {
         return (await cache.match(INDEX))
           || (await cache.match(ROOT))
