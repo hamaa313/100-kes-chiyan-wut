@@ -3356,9 +3356,6 @@ function showRoundSummary(){if(!game||game.phase!=="done"||game.finished)return;
 function scheduleAutoNextRound(){clearTimeout(autoNextTimer);clearInterval(autoNextInterval);autoNextTimer=null;autoNextInterval=null;if(!host||!game||game.phase!=="done"||game.finished)return;showRoundSummary();autoNextTimer=setTimeout(()=>{if(host&&game&&game.phase==="done"&&!game.finished)nextRound()},7300)}
 function awardBank(){awardTo(game?game.turn:0)}
 function awardTo(team){if(!host||!game||game.phase==="done"||![0,1].includes(team))return;const legalSteal=game.phase==="steal"&&game.revealed.length>0;const legalRoundEnd=game.phase==="playing"&&game.revealed.length===currentQ().a.length;if(!legalSteal&&!legalRoundEnd)return;stopClock();checkpoint();const earned=game.bank;const previousScore=game.scores[team];game.scores[team]+=earned;game.scorePulse={team,at:Date.now(),from:previousScore,points:earned};game.bank=0;game.phase="done";const final=game.round>=game.pool.length-1;game.finished=final;triggerWinCelebration(team,earned,final);playGameTone("win");renderGame();broadcastState();if(final)renderFinalResult();scheduleAutoNextRound()}
-function endTurn(){return}
-function changeTurn(){return}
-function adjustScore(team){return}
 function resetRound(){if(!host||!game||game.phase!=="done"||!confirm("ئەم خولە لە سەرەتاوە دەستپێبکەیت؟"))return;checkpoint();game.bank=0;game.strikes=0;game.strikeCounts=[0,0];game.revealed=[];game.buzz=null;game.buzzTeam=null;game.phase="faceoff";game.turn=(game.startTeam+game.round)%2;stopClock();renderGame();broadcastState()}
 function skipRound(){if(!host||!game||game.phase!=="done")return;checkpoint();nextRound()}
 function editQuestion(){if(!host||!game)return;const q=currentQ(),v=prompt("پرسیارەکە دەستکاری بکە:",q.q);if(v===null||!v.trim())return;checkpoint();q.q=v.trim();renderGame();broadcastState()}
