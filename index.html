@@ -1018,7 +1018,7 @@ const PEER_OPTIONS={host:"0.peerjs.com",port:443,path:"/",secure:true,debug:0,pi
 function resetJoinButton(){joinAttemptActive=false;const b=$("joinSubmitButton");if(b){b.disabled=false;b.textContent="چوونە ژوورەوە"}clearTimeout(joinHandshakeTimer)}
 async function createRoom(){
  if(!(await ensurePeer())){$("connectionStatus").textContent="ئینتەرنێت یان خزمەتگوزاری ئۆنلاین بەردەست نییە؛ بۆ یاری ئۆنلاین ئینتەرنێت پێویستە.";return}
- stopClock();host=true;me=null;players=[{id:"host",name:"دادوەر",team:-1,host:true}];
+ stopClock();disconnectTimers.forEach(clearTimeout);disconnectTimers.clear();host=true;me=null;players=[{id:"host",name:"دادوەر",team:-1,host:true}];
  const tryCode=(attempt=0)=>{
   const code=String(Math.floor(1000+Math.random()*9000));
   let candidate;
@@ -1221,7 +1221,7 @@ function beginGame(){
 
 function currentQ(){return game&&game.pool[game.round]}
 function checkpoint(){if(!game)return;const state={...game};delete state.availablePool;undoStack.push(JSON.stringify({state,clockLeft,clockKind}));if(undoStack.length>30)undoStack.shift()}
-function undo(){if(!host||!undoStack.length)return;const entry=JSON.parse(undoStack.pop()),availablePool=game?.availablePool;stopClock();game={...entry.state,availablePool};clockLeft=Math.max(0,Number(entry.clockLeft)||0);clockKind=entry.clockKind||"answer";renderGame();broadcastState();if(game.phase==="faceoff"&&!game.faceoffStarted)startFaceoff();else if(["faceoffAnswer","faceoffRetry"].includes(game.phase)&&game.buzz)startFaceoffClock(true);else if(game.phase==="decision"&&game.buzz)startDecisionClock(true);else if(["playing","steal"].includes(game.phase)&&game.buzz)startClock(true);$("gameMessage").textContent="دوایین کردار گەڕێندرایەوە."}
+function undo(){if(!host||!undoStack.length)return;const entry=JSON.parse(undoStack.pop()),availablePool=game?.availablePool;stopClock();game={...entry.state,availablePool};clockLeft=Math.max(0,Number(entry.clockLeft)||0);clockKind=entry.clockKind||"answer";renderGame();broadcastState();if(game.phase==="faceoff"&&!game.faceoffReady)startFaceoff();else if(["faceoffAnswer","faceoffRetry"].includes(game.phase)&&game.buzz)startFaceoffClock(true);else if(game.phase==="decision"&&game.buzz)startDecisionClock(true);else if(["playing","steal"].includes(game.phase)&&game.buzz)startClock(true);$("gameMessage").textContent="دوایین کردار گەڕێندرایەوە."}
 function nextRound(first=false){
  if(game?.finished&&!first)return;
  stopClock();clearTimeout(autoNextTimer);clearInterval(autoNextInterval);autoNextTimer=null;autoNextInterval=null;
@@ -1498,6 +1498,7 @@ body.host-view #game>.status #statusStrikes{display:inline-flex!important}
 :root{--bg:#0c0522;--panel:#1b1040;--panel2:#2b1a5a;--gold:#f4d03f;--cyan:#8cecff;--red:#ff5b78;--green:#43d6a0;--muted:#c4b7e8;--violet:#a58bff;--pink:#ff7ca8}
 body{background:radial-gradient(ellipse at 50% -18%,#55328c 0,#2b1858 34%,#130a30 68%,#0c0522 100%);background-attachment:scroll;color:#fff}
 header h1,.score,.timer{color:var(--gold)}
+button.secondary{background:#38266d;color:#fff;border:1px solid #8065b8}
 .card{background:linear-gradient(145deg,#27164fef,#160d35f5);border:1px solid #795bb5;box-shadow:0 18px 48px #05001488,0 0 0 1px #ffffff08 inset;backdrop-filter:none}
 .home-hero,.board{background:linear-gradient(145deg,#38216d,#1a1044);border-color:#9877d4}
 .status{background:#160d35;border-color:#644a9b}
