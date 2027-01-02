@@ -82,3 +82,9 @@ test("question editor rejects duplicate prompts across categories", () => {
   assert.match(html, /BANK\.some\(\(category,c\)=>category\[1\]\.some\(\(question,i\)=>/);
   assert.match(html, /ئەم پرسیارە پێشتر لە بەشێکدا هەیە/);
 });
+
+test("offline same-device play is reachable from the home screen", () => {
+  assert.match(html, /class="home-action home-local" onclick="startJudge\(\)"/);
+  assert.match(html, /id="zangola-local-play-entry"/);
+  assert.match(html, /function startJudge\(\)\{host=true;room="LOCAL"/);
+});
