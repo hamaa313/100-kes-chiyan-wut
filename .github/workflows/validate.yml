@@ -17,5 +17,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Validate game source and question bank
+      - name: Validate game
         run: node scripts/validate.mjs
