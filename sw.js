@@ -1,4 +1,4 @@
-const CACHE = "100kes-krd-v121";
+const CACHE = "100kes-krd-v122";
 const BASE = self.registration.scope;
 const INDEX = new URL("./index.html", BASE).href;
 const ROOT = new URL("./", BASE).href;
