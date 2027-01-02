@@ -3099,9 +3099,10 @@ async function joinRoom(){
  peer.on("open",connectHost);
  peer.on("disconnected",()=>{if(peer&&!peer.destroyed){$("joinMsg").textContent="پەیوەندی بە خزمەتگوزاری ژوورەکان پچڕا؛ هەوڵی گەڕانەوە دەدرێت...";try{peer.reconnect()}catch(e){retry("پەیوەندی بە خزمەتگوزاری پچڕاوە؛ دووبارە هەوڵ بدە.")}}});
  peer.on("error",e=>{
-  if(e.type==="peer-unavailable"){retry("ژووری دادوەر نەدۆزرایەوە؛ دڵنیابە دادوەر ژوورەکەی کراوەیە و کۆدەکە دروستە.");return}
+  if(e.type==="peer-unavailable"){fail("ژوور نەدۆزرایەوە — کۆدەکە بپشکنە");return}
+  if(e.type==="unavailable-id"){fail("کێشەی ناسنامە، دووبارە هەوڵ بدە");return}
   if(["network","socket-error","socket-closed"].includes(e.type)&&attempts<4){retry("کێشەی تۆڕ هەیە؛ هەوڵی دووبارە دەدرێت.");return}
-  if(!me?.id)fail("نەتوانرا ژوورەکە بدۆزرێتەوە ("+(e.type||"network")+"). ئینتەرنێت و کۆدی ٦ پیت بپشکنە.");
+  if(!me?.id)fail("هەڵە: "+(e.type||"unknown"));
  });
 }
 
