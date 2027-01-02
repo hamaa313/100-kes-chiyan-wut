@@ -1,4 +1,4 @@
-const CACHE = "100prsyar-offline-v116";
+const CACHE = "100prsyar-offline-v117";
 const BASE = self.registration.scope;
 const INDEX = new URL("./index.html", BASE).href;
 
