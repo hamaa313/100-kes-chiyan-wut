@@ -1,0 +1,9 @@
+{
+  "name": "zangola-kurdish-quiz",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Quality checks for the Sorani Kurdish Zangola party quiz",
+  "scripts": {
+    "test": "node --test"
+  }
+}
