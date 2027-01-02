@@ -1257,8 +1257,15 @@ function renderGame(){
  const mine=me&&players.find(p=>p.id===me.id);
  const isFaceoffPlayer=!!(mine&&game.phase==="faceoff"&&game.teamPlayers?.[mine.team]?.[game.activeIndex[mine.team]]?.id===mine.id);
  const isTurnPlayer=false;
+ /* Both selected face-off contestants (one from each team) see their own buzzer at the same time. */
  const canBuzz=isFaceoffPlayer&&!game.buzz&&game.faceoffStarted&&game.faceoffReady;
- const holdingBuzz=!!(!host&&me?.id&&game.buzz===me.id&&["faceoffAnswer","faceoffRetry"].includes(game.phase));const showPlayerBuzz=!!(!host&&((isFaceoffPlayer&&game.phase==="faceoff")||holdingBuzz));document.body.classList.toggle("player-buzz-ready",!!canBuzz);$("buzzer").classList.toggle("hidden",!showPlayerBuzz);$("buzzer").disabled=!canBuzz;$("buzzer").textContent=canBuzz?"🔔 BUZZ":holdingBuzz?"✓ بیزەر گیرا — چاوەڕێی دادوەر":"⏳ چاوەڕێی نۆرەی بیزەر";
+ const holdingBuzz=!!(!host&&me?.id&&game.buzz===me.id&&["faceoffAnswer","faceoffRetry"].includes(game.phase));
+ const showPlayerBuzz=!!(!host&&(isFaceoffPlayer||holdingBuzz));
+ document.body.classList.toggle("player-buzz-ready",!!canBuzz);
+ $("buzzer").classList.toggle("hidden",!showPlayerBuzz);
+ $("buzzer").disabled=!canBuzz;
+ $("buzzer").textContent=canBuzz?"🔔 دەنگ بدە!":holdingBuzz?"✓ دەنگت تۆمار کرا — چاوەڕێی دادوەر":"⏳ چاوەڕێی دەرفەتی دەنگدان";
+ $("buzzer").setAttribute("aria-label",canBuzz?"دەنگ بدە":holdingBuzz?"دەنگت تۆمار کرا":"چاوەڕێی دەرفەتی دەنگدان");
  const faceoffBuzzOverlay=$("faceoffBuzzOverlay");if(faceoffBuzzOverlay){faceoffBuzzOverlay.classList.remove("show");const faceoffBuzzButton=$("faceoffBuzzButton");if(faceoffBuzzButton)faceoffBuzzButton.disabled=true;}
  const canChoose=!!(mine&&game.phase==="decision"&&mine.id===game.buzz&&mine.team===game.buzzTeam);
  const decisionOverlay=$("decisionOverlay");if(decisionOverlay){const choosing=!!(game.phase==="decision"&&(room==="LOCAL"?host:canChoose));decisionOverlay.classList.toggle("show",game.phase==="decision");$("decisionPlay").onclick=()=>{if(room==="LOCAL")decision("play");else if(canChoose)playerDecision("play")};$("decisionPass").onclick=()=>{if(room==="LOCAL")decision("pass");else if(canChoose)playerDecision("pass")};$("decisionPlay").disabled=!choosing;$("decisionPass").disabled=!choosing;$("decisionWaiting").textContent=game.phase!=="decision"?"":choosing?"کاتی بڕیاردانە؛ یەکێک هەڵبژێرە.":"چاوەڕێی بڕیاری "+(game.buzzName||"یاریکەری براوە")+" بە."; }
