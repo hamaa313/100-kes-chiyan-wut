@@ -1533,3 +1533,10 @@ body.remote-player-view.player-prebuzz #playerPanel #buzzer:not(.hidden):not(:di
 @keyframes fullRoundBuzzWaiting{0%,100%{filter:saturate(.65) brightness(.85)}50%{filter:saturate(.9) brightness(1.12)}}
 @media(prefers-reduced-motion:reduce){body.remote-player-view.player-prebuzz #playerPanel #buzzer:not(.hidden){animation:none!important}}
 </style>
+
+<style id="player-screen-end-at-last-answer-v100">
+/* Player view ends directly after the final answer row. Keep the face-off buzzer as its own full-screen view. */
+body.remote-player-view #game>.board #answers~*{display:none!important}
+body.remote-player-view:not(.player-prebuzz) #game>#playerPanel{display:none!important}
+body.remote-player-view.player-prebuzz #game>#playerPanel{display:grid!important}
+</style>
