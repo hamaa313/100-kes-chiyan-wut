@@ -3193,7 +3193,7 @@ function beginGame(){
  const allSelected=[];selected.forEach(i=>BANK[i][1].forEach(q=>allSelected.push({cat:CATS[i],q:q[0],key:CATS[i]+"||"+normalizeAnswer(q[0]),a:q[1].slice(0,5).map((t,n)=>({text:t,points:q[2][n]}))})));
  let seen=[];try{seen=JSON.parse(localStorage.getItem("100prsyar.seen")||"[]")}catch(e){seen=[]}let pool=allSelected.filter(q=>!seen.includes(q.key));if(!pool.length){seen=[];localStorage.setItem("100prsyar.seen","[]");pool=allSelected}pool=mixCategories(pool);const rounds=Math.min(20,Math.max(1,+$("roundCount").value||5),pool.length),mode="classic";
  const teamNames=[0,1].map(t=>($("setupTeamName"+t).value.trim()||lobbyTeamNames[t]||"تیمی "+(t+1)).slice(0,24));
- game={pool:pool.slice(0,rounds),round:0,scores:[0,0],strikeCounts:[0,0],playerPoints:{},bank:0,strikes:0,strikeLimit:mode==="sudden"?1:3,startTeam:0,turn:0,phase:"faceoff",revealed:[],buzz:null,buzzName:"",buzzTeam:null,multiplier:1,mode,rounds,teamNames,teamPlayers,activeIndex:[Math.floor(Math.random()*teamPlayers[0].length),Math.floor(Math.random()*teamPlayers[1].length)],roundStartIndex:null,faceoffUsed:[false,false],pendingAnswerId:null,faceoffTime:loadGameSettings().faceoffTime||+$("faceoffTime").value||40,answerTime:loadGameSettings().answerTime||+$("answerTime").value||40,settings:loadGameSettings(),answerPaused:false,faceoffStarted:false,aiCandidate:-1,aiHint:"دادوەر گوێ لە وەڵامی یاریکەر دەگرێت و لەسەر وەڵامی گونجاو لە تەختە دەکات."};
+ game={pool:pool.slice(0,rounds),round:0,scores:[0,0],strikeCounts:[0,0],playerPoints:{},bank:0,strikes:0,strikeLimit:mode==="sudden"?1:3,startTeam:0,turn:0,phase:"faceoff",revealed:[],buzz:null,buzzName:"",buzzTeam:null,multiplier:1,mode,rounds,teamNames,teamPlayers,activeIndex:[Math.floor(Math.random()*teamPlayers[0].length),Math.floor(Math.random()*teamPlayers[1].length)],roundStartIndex:null,faceoffUsed:[false,false],pendingAnswerId:null,faceoffTime:+$("faceoffTime").value||loadGameSettings().faceoffTime,answerTime:+$("answerTime").value||loadGameSettings().answerTime,settings:loadGameSettings(),answerPaused:false,faceoffStarted:false,aiCandidate:-1,aiHint:"دادوەر گوێ لە وەڵامی یاریکەر دەگرێت و لەسەر وەڵامی گونجاو لە تەختە دەکات."};
  game.roundStartIndex=[...game.activeIndex];undoStack=[];$("roundMax").textContent=rounds;$("winner").textContent="";$("teamName0").value=teamNames[0];$("teamName1").value=teamNames[1];
  show("game");$("hostPanel").classList.toggle("hidden",!host);$("playerPanel").classList.toggle("hidden",host);$("hostControls").classList.toggle("hidden",!host);nextRound(true);
 }
@@ -3251,7 +3251,7 @@ function renderGame(){
  $("buzzer").disabled=!canBuzz;
  $("buzzer").textContent=canBuzz?"بەز!":holdingBuzz?"✓ زەنگۆڵەکەت تۆمار کرا — چاوەڕێی دادوەر":"⏳ چاوەڕێی زەنگۆڵە";$("buzzer").classList.toggle("team-red",mine?.team===0);$("buzzer").classList.toggle("team-green",mine?.team===1);
  $("buzzer").setAttribute("aria-label",canBuzz?"زەنگۆڵە بدە":holdingBuzz?"زەنگۆڵەکەت تۆمار کرا":"چاوەڕێی زەنگۆڵە");
- const faceoffBuzzOverlay=$("faceoffBuzzOverlay");if(faceoffBuzzOverlay){faceoffBuzzOverlay.classList.remove("show");const faceoffBuzzButton=$("faceoffBuzzButton");if(faceoffBuzzButton)faceoffBuzzButton.disabled=true;}
+ const faceoffBuzzOverlay=$("faceoffBuzzOverlay"),faceoffBuzzButton=$("faceoffBuzzButton");const showFaceoffOverlay=!!(!host&&isFaceoffPlayer&&!game.buzz&&game.faceoffStarted&&game.faceoffReady);if(faceoffBuzzOverlay)faceoffBuzzOverlay.classList.toggle("show",showFaceoffOverlay);if(faceoffBuzzButton){faceoffBuzzButton.disabled=!showFaceoffOverlay;faceoffBuzzButton.textContent="بەز!";faceoffBuzzButton.classList.toggle("team-red",mine?.team===0);faceoffBuzzButton.classList.toggle("team-green",mine?.team===1)}if(showFaceoffOverlay)$("buzzer").classList.add("hidden");
  const canChoose=!!(mine&&game.phase==="decision"&&mine.id===game.buzz&&mine.team===game.buzzTeam);
  const decisionOverlay=$("decisionOverlay");if(decisionOverlay){const choosing=!!(game.phase==="decision"&&(room==="LOCAL"?host:canChoose));decisionOverlay.classList.toggle("show",game.phase==="decision");$("decisionPlay").onclick=()=>{if(room==="LOCAL")decision("play");else if(canChoose)playerDecision("play")};$("decisionPass").onclick=()=>{if(room==="LOCAL")decision("pass");else if(canChoose)playerDecision("pass")};$("decisionPlay").disabled=!choosing;$("decisionPass").disabled=!choosing;$("decisionWaiting").textContent=game.phase!=="decision"?"":choosing?"کاتی بڕیاردانە؛ یەکێک هەڵبژێرە.":"چاوەڕێی بڕیاری "+(game.buzzName||"یاریکەری براوە")+" بە."; }
  $("playerAction").innerHTML=canChoose?'<div class="small" style="width:100%;text-align:center">١٥ چرکەتان هەیە؛ یاری بکە یان پاس بدە.</div>':(isTurnPlayer?'<button type="button" class="player-answer-press" onclick="answerPress()" '+(game.answerPaused?'disabled':'')+'>'+(game.answerPaused?'وەڵامەکەت گەیشت — چاوەڕێی دادوەر':'وەڵام بدە')+'</button>':(game.answerPaused&&mine?.id===game.answerPressedBy?'<div class="player-answer-wait">وەڵامەکەت گەیشت؛ چاوەڕێی دادوەر بە.</div>':""));
@@ -3378,7 +3378,7 @@ function finish(){stopClock();game.phase="done";game.finished=true;game.correctP
 function broadcastLobby(){if(!host||game||!peer)return;const data={players:publicPlayers(),teamNames:lobbyTeamNames};Object.values(peer.connections||{}).flat().forEach(c=>{if(c.open){try{c.send({type:"lobby",data})}catch(e){}}})}
 function broadcastState(){
  if(!host||!game)return;const safe=JSON.parse(JSON.stringify(game));
- safe.pool.forEach((q,qi)=>{if(qi!==game.round){q.q="";q.a.forEach(a=>{a.text="";a.points=null})}else{if(game.phase==="faceoff"&&!game.buzz)q.q="";q.a.forEach((a,ai)=>{if(!game.revealed.includes(ai)){a.text="";a.points=null}})}});safe.aiHint="";safe.aiCandidate=-1;
+ safe.pool.forEach((q,qi)=>{if(qi!==game.round){q.q="";q.a.forEach(a=>{a.text="";a.points=null})}else{q.a.forEach((a,ai)=>{if(!game.revealed.includes(ai)){a.text="";a.points=null}})}});safe.aiHint="";safe.aiCandidate=-1;
  const data={game:safe,players:publicPlayers(),names:game.teamNames||[$("teamName0").value,$("teamName1").value],clock:{left:clockLeft,kind:clockKind}};
  if(peer)Object.values(peer.connections||{}).flat().forEach(c=>{if(c.open){try{c.send({type:"state",data})}catch(e){}}});
 }
@@ -3659,4 +3659,15 @@ body.host-view #game .zangola-judge-guide{display:block}
 body.local-faceoff #game #judgeBottomControls{display:none!important}
 body.remote-player-view.player-prebuzz #game #buzzer.team-red{background:linear-gradient(145deg,#ff5578,#9d173c)!important;color:#fff!important;border-color:#ff9aaf!important;box-shadow:0 9px 0 #65152c!important}
 body.remote-player-view.player-prebuzz #game #buzzer.team-green{background:linear-gradient(145deg,#39d98a,#087b49)!important;color:#fff!important;border-color:#a0f2c2!important;box-shadow:0 9px 0 #075b36!important}
+</style>
+
+<style id="zangola-fullscreen-buzzer-v114">
+#faceoffBuzzOverlay.show{background:radial-gradient(circle at center,#34204f 0,#100922 68%,#080316 100%)!important}
+#faceoffBuzzOverlay.show:before{content:"کێ یەکەم دەدات؟";position:absolute;top:calc(22px + env(safe-area-inset-top));left:15px;right:15px;text-align:center;color:#fff;font-size:clamp(23px,6vw,34px);font-weight:1000}
+#faceoffBuzzOverlay.show:after{content:"٣   •   ٢   •   ١";position:absolute;top:calc(90px + env(safe-area-inset-top));left:0;right:0;text-align:center;color:#f1d27b;font-size:clamp(26px,8vw,42px);font-weight:1000;letter-spacing:5px}
+#faceoffBuzzOverlay.show button{position:absolute;inset:calc(160px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));width:auto;height:auto;max-width:620px;max-height:620px;border-radius:34px;border:5px solid #eabf4f;font-size:clamp(74px,23vw,150px);color:#fff;text-shadow:0 4px 0 #21152c,0 0 16px #0008}
+#faceoffBuzzOverlay.show button.team-red{background:linear-gradient(145deg,#f45c7c,#8e183d)!important;box-shadow:0 10px 0 #541126,0 0 45px #f45c7c55!important}
+#faceoffBuzzOverlay.show button.team-green{background:linear-gradient(145deg,#52e59a,#087b49)!important;box-shadow:0 10px 0 #075b36,0 0 45px #52e59a55!important}
+body.remote-player-view.player-prebuzz #game #playerPanel #playerTurnStatus{display:block!important;text-align:center!important;color:#fff!important;font-size:16px!important}
+body.remote-player-view.player-prebuzz #game #playerPanel #buzzer.hidden{display:none!important}
 </style>
