@@ -1,4 +1,4 @@
-const CACHE = "100kes-krd-v120";
+const CACHE = "100kes-krd-v121";
 const BASE = self.registration.scope;
 const INDEX = new URL("./index.html", BASE).href;
 const ROOT = new URL("./", BASE).href;
@@ -51,14 +51,26 @@ self.addEventListener("fetch", event => {
 
     if (request.mode === "navigate") {
       try {
-        const networkPromise = fetch(request).then(async response => {
-          if (response.ok) await cache.put(INDEX, response.clone());
-          return response;
-        });
-        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Navigation timeout")), 3500));
+        const controller = new AbortController();
+        let timeoutId;
         try {
-          return await Promise.race([networkPromise, timeoutPromise]);
+          const network = await Promise.race([
+            fetch(request, { signal: controller.signal }),
+            new Promise((_, reject) => {
+              timeoutId = setTimeout(() => {
+                controller.abort();
+                reject(new Error("Navigation timeout"));
+              }, 3500);
+            })
+          ]);
+          clearTimeout(timeoutId);
+          if (network.ok) {
+            await cache.put(INDEX, network.clone());
+            return network;
+          }
+          return (await cache.match(INDEX)) || (await cache.match(ROOT)) || network;
         } catch (timeoutOrNetworkError) {
+          clearTimeout(timeoutId);
           return (await cache.match(INDEX)) || (await cache.match(ROOT)) || Response.error();
         }
       } catch (err) {
